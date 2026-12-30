@@ -11,7 +11,7 @@ import type { SpecDetail } from './modals';
 
 export type GuideTierId = '1' | '2' | '3';
 
-export const PUBLIC_RELEASES_URL = 'https://github.com/abras-audio/abras-public/releases';
+export const PUBLIC_RELEASES_URL = 'https://github.com/sanjxz54/abras-public/releases';
 
 /* ---------------------------------------------------------------------------
    Real Desktop Software Screenshots (#screenshots)

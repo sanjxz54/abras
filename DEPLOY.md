@@ -47,8 +47,8 @@ npm run preview
 Test project-page and root-page output paths locally:
 
 ```bash
-GITHUB_REPOSITORY=abras-audio/abras npm run build
-GITHUB_REPOSITORY=abras-audio/abras-audio.github.io npm run build
+GITHUB_REPOSITORY=sanjxz54/abras npm run build
+GITHUB_REPOSITORY=sanjxz54/sanjxz54.github.io npm run build
 ```
 
 ## Custom domain (optional)
