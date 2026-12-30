@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-slim
+    runs-on: pages-b4t91-build
     timeout-minutes: 10
     permissions:
       contents: read
@@ -44,7 +44,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-slim
+    runs-on: pages-b4t91-deploy
     timeout-minutes: 15
     permissions:
       pages: write
