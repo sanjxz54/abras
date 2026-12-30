@@ -1,0 +1,5 @@
+# robots.txt for ABRAS Studio Spatial Audio
+User-agent: *
+Allow: /
+
+Sitemap: https://sanjxz54.github.io/abras/sitemap.xml
