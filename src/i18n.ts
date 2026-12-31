@@ -99,7 +99,7 @@ export const EN_STRINGS = {
   'hero.titleMain': 'Spec-Accurate 3D Rooms & 64-Channel Spatial Studio —',
   'hero.titleAccent': 'Easy Mode to Mastering Pro.',
   'hero.tagline':
-    'Calibrate headphones and studio rooms in 60 seconds with the General-Population Donor Picker, unified DIY Target & Parametric Band Editor, and Final IR High-Frequency Bypass (4–20 kHz, default 9.1 kHz), or step into 11 enriched physical-standard 3D rooms (BS.1116 ControlRoom RFZ/racks, SMPTE baffle/risers & 6 concert halls), 68-format upmixing with auto-discovered object decoders, offline f32/f64 + CUDA & MKV-to-MKV movie pipelines, 3-stage mastering with Active 90%-Peak Transducer Protection, native RT backends, and zero-allocation VST3 & CLAP plugins.',
+    'Calibrate headphones and studio rooms in 60 seconds with the General-Population Donor Picker, unified DIY Target & Parametric Band Editor, and Final IR High-Frequency Bypass (4–20 kHz, default 9.1 kHz), or step into 14 enriched physical-standard 3D rooms (BS.1116 ControlRoom RFZ/racks, SMPTE baffle/risers & 6 concert halls), 68-format upmixing with auto-discovered object decoders, offline f32/f64 + CUDA & MKV-to-MKV movie pipelines, 3-stage mastering with Active 90%-Peak Transducer Protection, native RT backends, and zero-allocation VST3 & CLAP plugins.',
   'hero.ctaTier1': 'Get Started — Tier 1 Easy Mode',
   'hero.ctaExplore': 'Explore Screenshots & Features',
   'hero.ctaInstall': 'Download Pre-Compiled Build',
@@ -137,20 +137,29 @@ export const EN_STRINGS = {
   'guides.builtFor': 'Built for:',
 
   'screens.eyebrow': 'LIVE APPLICATION PREVIEW · REAL DESKTOP SCREENSHOTS',
+  'rooms.credits': 'About the models and textures',
+  'rooms.title': 'Explore 14 acoustic rooms',
+  'rooms.overview': 'Overview',
+  'rooms.listener': 'Listener',
+  'rooms.reverse': 'Reverse',
+  'rooms.detail': 'Detail',
+  'rooms.cutaway': 'Cutaway',
+  'rooms.map': 'Channel map',
+  'rooms.decay': 'Target RT60',
   'screens.title': 'Inside ABRAS — Real Desktop Studio & Mastering Workspace',
   'screens.lead':
-    'Inspect the live desktop workstation tabs: General-Population Donor Picker & 11 enriched spec-accurate 3D rooms, 2× tall OLED unified DIY Target & Parametric Band Editor with Final IR High-Frequency Bypass (4–20 kHz / 9.1 kHz), offline f32/f64 + CUDA & MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.',
+    'Inspect the live desktop workstation tabs: General-Population Donor Picker & 14 enriched spec-accurate 3D rooms, 2× tall OLED unified DIY Target & Parametric Band Editor with Final IR High-Frequency Bypass (4–20 kHz / 9.1 kHz), offline f32/f64 + CUDA & MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.',
   'screenshots.eyebrow': 'LIVE APPLICATION PREVIEW · REAL DESKTOP SCREENSHOTS',
   'screenshots.title': 'Inside ABRAS — Real Desktop Studio & Mastering Workspace',
   'screenshots.lead':
-    'Inspect the live desktop workstation tabs: General-Population Donor Picker & 11 enriched spec-accurate 3D rooms, 2× tall OLED unified DIY Target & Parametric Band Editor with Final IR High-Frequency Bypass (4–20 kHz / 9.1 kHz), offline f32/f64 + CUDA & MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.',
+    'Inspect the live desktop workstation tabs: General-Population Donor Picker & 14 enriched spec-accurate 3D rooms, 2× tall OLED unified DIY Target & Parametric Band Editor with Final IR High-Frequency Bypass (4–20 kHz / 9.1 kHz), offline f32/f64 + CUDA & MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.',
   'screenshots.zoomBtn': 'Inspect Full View',
   'screenshots.modalClose': 'Close full view',
 
   'spatial.eyebrow': 'FEATURE SHOWCASE 01 · SPATIAL ENGINE, CALIBRATION EQ & OFFLINE PIPELINES',
   'spatial.title': 'Spec-Accurate 3D Rooms, Room/HpTF EQ, Object Decoders & MKV Pipelines',
   'spatial.lead':
-    'Monitor inside 11 enriched room-standard architectural spaces (BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers & 6 concert halls, with opt-out static sphere), select General-Population Donors (#1 PP91–#5 PP62 & SOTA-Human-139-Avg) or import .sofa files, shape curves with the unified DIY Target & Parametric Band Editor + Final IR High-Frequency Bypass (4–20 kHz, default 9.1 kHz), and run offline f32/f64 + CUDA batch, auto-discovered object decoders, and MKV-to-MKV movie pipelines.',
+    'Monitor inside 14 enriched room-standard architectural spaces (BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers & 6 concert halls, with opt-out static sphere), select General-Population Donors (#1 PP91–#5 PP62 & SOTA-Human-139-Avg) or import .sofa files, shape curves with the unified DIY Target & Parametric Band Editor + Final IR High-Frequency Bypass (4–20 kHz, default 9.1 kHz), and run offline f32/f64 + CUDA batch, auto-discovered object decoders, and MKV-to-MKV movie pipelines.',
 
   'mastering.eyebrow': 'FEATURE SHOWCASE 02 · UNIVERSAL N → M UPMIXING & MASTERING SUITE',
   'mastering.title': '68-Format Spatial Routing Matrix & 3-Stage Mastering Rack',
@@ -341,7 +350,7 @@ type TranslationDict = Record<I18nKey, string>;
 const RU_STRINGS: TranslationDict = {
   'meta.title': 'ABRAS — Настольная студия пространственного звука, 3D-комнат и мастеринга',
   'meta.description':
-    'Настольная рабочая станция пространственного звука для Linux и Windows: Easy Mode за 60 с с подбором доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg), 11 акустических 3D-комнат по стандартам, Room/HpTF EQ, 68-форматный апмикс, офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, 3-ступенчатый мастеринг с активной защитой 90% пика, RT-бэкенды и открытые VST3/CLAP плагины.',
+    'Настольная рабочая станция пространственного звука для Linux и Windows: Easy Mode за 60 с с подбором доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg), 14 акустических 3D-комнат по стандартам, Room/HpTF EQ, 68-форматный апмикс, офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, 3-ступенчатый мастеринг с активной защитой 90% пика, RT-бэкенды и открытые VST3/CLAP плагины.',
 
   'skip.content': 'Перейти к содержимому',
   'nav.brandPill': 'LINUX И WINDOWS',
@@ -411,7 +420,7 @@ const RU_STRINGS: TranslationDict = {
   'hero.titleMain': 'Точные 3D-комнаты по стандартам и 64-канальная студия —',
   'hero.titleAccent': 'от Easy Mode до про-мастеринга.',
   'hero.tagline':
-    'Откалибруйте наушники и студийные залы за 60 секунд с подбором доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg), объединённым редактором DIY Target и параметрических полос и настраиваемым ВЧ-байпасом итогового IR (4–20 кГц, по умолчанию 9.1 кГц), либо переходите к 11 архитектурно детализированным 3D-залам (BS.1116 ControlRoom с рэками и RFZ-облаком, экран/подъёмы SMPTE и 6 концертных залов), 68-форматному апмиксу с декодерами объектов, офлайн f32/f64 + CUDA и MKV-в-MKV, 3-ступенчатому мастерингу с защитой <90% пика, RT-бэкендам и zero-allocation плагинам VST3 и CLAP.',
+    'Откалибруйте наушники и студийные залы за 60 секунд с подбором доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg), объединённым редактором DIY Target и параметрических полос и настраиваемым ВЧ-байпасом итогового IR (4–20 кГц, по умолчанию 9.1 кГц), либо переходите к 14 архитектурно детализированным 3D-залам (BS.1116 ControlRoom с рэками и RFZ-облаком, экран/подъёмы SMPTE и 6 концертных залов), 68-форматному апмиксу с декодерами объектов, офлайн f32/f64 + CUDA и MKV-в-MKV, 3-ступенчатому мастерингу с защитой <90% пика, RT-бэкендам и zero-allocation плагинам VST3 и CLAP.',
   'hero.ctaTier1': 'Начать — Уровень 1 (Easy Mode)',
   'hero.ctaExplore': 'Скриншоты и возможности',
   'hero.ctaInstall': 'Скачать готовые сборки',
@@ -449,20 +458,29 @@ const RU_STRINGS: TranslationDict = {
   'guides.builtFor': 'Для кого:',
 
   'screens.eyebrow': 'ЖИВОЙ ОБЗОР ПРИЛОЖЕНИЯ · РЕАЛЬНЫЕ СКРИНШОТЫ',
+  'rooms.credits': 'О моделях и текстурах',
+  'rooms.title': '14 акустических помещений',
+  'rooms.overview': 'Обзор',
+  'rooms.listener': 'Слушатель',
+  'rooms.reverse': 'Обратный вид',
+  'rooms.detail': 'Детали',
+  'rooms.cutaway': 'Разрез',
+  'rooms.map': 'Каналы',
+  'rooms.decay': 'Целевое RT60',
   'screens.title': 'Внутри ABRAS — Настольная студия пространственного звука и мастеринга',
   'screens.lead':
-    'Оцените реальные вкладки приложения: подбор доноров и 11 архитектурно детализированных 3D-залов, 2× OLED-график с объединённым DIY Target и параметрическим редактором + ВЧ-байпасом итогового IR (4–20 кГц / 9.1 кГц), офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, а также 3-ступенчатый мастеринг с активной защитой излучателей <90% пика. Нажмите на превью для полного просмотра.',
+    'Оцените реальные вкладки приложения: подбор доноров и 14 архитектурно детализированных 3D-залов, 2× OLED-график с объединённым DIY Target и параметрическим редактором + ВЧ-байпасом итогового IR (4–20 кГц / 9.1 кГц), офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, а также 3-ступенчатый мастеринг с активной защитой излучателей <90% пика. Нажмите на превью для полного просмотра.',
   'screenshots.eyebrow': 'ЖИВОЙ ОБЗОР ПРИЛОЖЕНИЯ · РЕАЛЬНЫЕ СКРИНШОТЫ',
   'screenshots.title': 'Внутри ABRAS — Настольная студия пространственного звука и мастеринга',
   'screenshots.lead':
-    'Оцените реальные вкладки приложения: подбор доноров и 11 архитектурно детализированных 3D-залов, 2× OLED-график с объединённым DIY Target и параметрическим редактором + ВЧ-байпасом итогового IR (4–20 кГц / 9.1 кГц), офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, а также 3-ступенчатый мастеринг с активной защитой излучателей <90% пика. Нажмите на превью для полного просмотра.',
+    'Оцените реальные вкладки приложения: подбор доноров и 14 архитектурно детализированных 3D-залов, 2× OLED-график с объединённым DIY Target и параметрическим редактором + ВЧ-байпасом итогового IR (4–20 кГц / 9.1 кГц), офлайн-рендер f32/f64 + CUDA и MKV-в-MKV, а также 3-ступенчатый мастеринг с активной защитой излучателей <90% пика. Нажмите на превью для полного просмотра.',
   'screenshots.zoomBtn': 'Открыть полностью',
   'screenshots.modalClose': 'Закрыть просмотр',
 
   'spatial.eyebrow': 'ОБЗОР 01 · ПРОСТРАНСТВЕННЫЙ ДВИЖОК, ЭКВАЛИЗАЦИЯ И ОФЛАЙН-ПАЙПЛАЙНЫ',
   'spatial.title': 'Точные 3D-комнаты, Room/HpTF EQ, декодеры объектов и MKV-пайплайны',
   'spatial.lead':
-    'Мониторьте в 11 архитектурно проработанных залах по стандартам (BS.1116 ControlRoom с рэками и RFZ-облаком, экран/подъёмы SMPTE и 6 концертных залов, опция статической сферы), выбирайте доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg) или .sofa, настраивайте кривые в объединённом редакторе DIY Target и параметрических полос с ВЧ-байпасом итогового IR (4–20 кГц, 9.1 кГц) и запускайте f32/f64 + CUDA, декодеры объектов и MKV-в-MKV.',
+    'Мониторьте в 14 архитектурно проработанных залах по стандартам (BS.1116 ControlRoom с рэками и RFZ-облаком, экран/подъёмы SMPTE и 6 концертных залов, опция статической сферы), выбирайте доноров (#1 PP91..#5 PP62 и SOTA-Human-139-Avg) или .sofa, настраивайте кривые в объединённом редакторе DIY Target и параметрических полос с ВЧ-байпасом итогового IR (4–20 кГц, 9.1 кГц) и запускайте f32/f64 + CUDA, декодеры объектов и MKV-в-MKV.',
 
   'mastering.eyebrow': 'ОБЗОР 02 · УНИВЕРСАЛЬНЫЙ N → M АПМИКС И МАСТЕРИНГ',
   'mastering.title': 'Матрица 68 форматов и 3-ступенчатый мастеринг-рэк',
@@ -758,6 +776,15 @@ const DE_STRINGS: TranslationDict = {
   'guides.builtFor': 'Ideal für:',
 
   'screens.eyebrow': 'LIVE-ANWENDUNGSVORSCHAU · ECHTE DESKTOP-SCREENSHOTS',
+  'rooms.credits': 'Modelle und Texturen',
+  'rooms.title': '14 akustische Räume erkunden',
+  'rooms.overview': 'Übersicht',
+  'rooms.listener': 'Hörplatz',
+  'rooms.reverse': 'Gegenansicht',
+  'rooms.detail': 'Detail',
+  'rooms.cutaway': 'Schnitt',
+  'rooms.map': 'Kanalplan',
+  'rooms.decay': 'Ziel-RT60',
   'screens.title': 'Einblick in ABRAS — Echter Desktop-Studio- & Mastering-Arbeitsplatz',
   'screens.lead':
     'Prüfen Sie die echten Desktop-Tabs: Populations-Donor-Auswahl & 11 detaillierte normgerechte 3D-Räume, doppelt hoher OLED-Graph mit vereintem DIY-Target- & Parametrischem Band-Editor + Final-IR-HF-Bypass (4–20 kHz / 9,1 kHz), Offline-f32/f64 + CUDA & MKV-zu-MKV-Pipelines sowie das 3-Stufen-Mastering-Rack mit aktivem 90%-Peak-Wandlerschutz. Zum Vergrößern anklicken.',
@@ -959,7 +986,7 @@ const DE_STRINGS: TranslationDict = {
 const ES_STRINGS: TranslationDict = {
   'meta.title': 'ABRAS — Audio Espacial de Escritorio, Salas 3D Virtuales y Estudio de Masterización',
   'meta.description':
-    'Estación de audio espacial para Linux y Windows: Modo Fácil en 60 s con Selector de Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg), 11 salas 3D según norma, EQ Room/HpTF Fit-to-Target, upmixing de 68 formatos, pipelines offline f32/f64 + CUDA y MKV-a-MKV, masterización de 3 etapas con protección activa <90% de pico, backends RT y plugins VST3/CLAP.',
+    'Estación de audio espacial para Linux y Windows: Modo Fácil en 60 s con Selector de Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg), 14 salas 3D según norma, EQ Room/HpTF Fit-to-Target, upmixing de 68 formatos, pipelines offline f32/f64 + CUDA y MKV-a-MKV, masterización de 3 etapas con protección activa <90% de pico, backends RT y plugins VST3/CLAP.',
 
   'skip.content': 'Ir al contenido',
   'nav.brandPill': 'LINUX Y WINDOWS',
@@ -1029,7 +1056,7 @@ const ES_STRINGS: TranslationDict = {
   'hero.titleMain': 'Salas 3D Según Norma y Estudio Espacial de 64 Canales —',
   'hero.titleAccent': 'de Modo Fácil a Masterización Pro.',
   'hero.tagline':
-    'Calibra auriculares y salas en 60 segundos con el Selector de Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg), el Editor Unificado DIY Target y Paramétrico y el Bypass HF del IR Final (4–20 kHz, 9,1 kHz por defecto), o entra en 11 salas 3D enriquecidas según norma (racks + nube RFZ BS.1116, bafle/gradas SMPTE y 6 salas de concierto), upmixing de 68 formatos con decodificadores de objetos, render offline f32/f64 + CUDA y MKV-a-MKV, masterización de 3 etapas con protección <90% de pico, backends RT nativos y plugins VST3 y CLAP sin asignaciones.',
+    'Calibra auriculares y salas en 60 segundos con el Selector de Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg), el Editor Unificado DIY Target y Paramétrico y el Bypass HF del IR Final (4–20 kHz, 9,1 kHz por defecto), o entra en 14 salas 3D enriquecidas según norma (racks + nube RFZ BS.1116, bafle/gradas SMPTE y 6 salas de concierto), upmixing de 68 formatos con decodificadores de objetos, render offline f32/f64 + CUDA y MKV-a-MKV, masterización de 3 etapas con protección <90% de pico, backends RT nativos y plugins VST3 y CLAP sin asignaciones.',
   'hero.ctaTier1': 'Empezar — Nivel 1 Modo Fácil',
   'hero.ctaExplore': 'Ver capturas y funciones',
   'hero.ctaInstall': 'Descargar compilación',
@@ -1067,20 +1094,29 @@ const ES_STRINGS: TranslationDict = {
   'guides.builtFor': 'Diseñado para:',
 
   'screens.eyebrow': 'VISTA PREVIA EN VIVO · CAPTURAS REALES DE ESCRITORIO',
+  'rooms.credits': 'Sobre los modelos y las texturas',
+  'rooms.title': 'Explora 14 salas acústicas',
+  'rooms.overview': 'Vista general',
+  'rooms.listener': 'Oyente',
+  'rooms.reverse': 'Vista inversa',
+  'rooms.detail': 'Detalle',
+  'rooms.cutaway': 'Sección',
+  'rooms.map': 'Canales',
+  'rooms.decay': 'RT60 objetivo',
   'screens.title': 'Dentro de ABRAS — Estudio Espacial y Masterización de Escritorio',
   'screens.lead':
-    'Explora las pestañas reales de la estación: Selector de Donantes y 11 salas 3D enriquecidas según norma, gráfica OLED 2× con Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz / 9,1 kHz), render offline f32/f64 + CUDA y MKV-a-MKV, y el rack de masterización con Protección Activa <90% de Pico. Haz clic para ampliar.',
+    'Explora las pestañas reales de la estación: Selector de Donantes y 14 salas 3D enriquecidas según norma, gráfica OLED 2× con Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz / 9,1 kHz), render offline f32/f64 + CUDA y MKV-a-MKV, y el rack de masterización con Protección Activa <90% de Pico. Haz clic para ampliar.',
   'screenshots.eyebrow': 'VISTA PREVIA EN VIVO · CAPTURAS REALES DE ESCRITORIO',
   'screenshots.title': 'Dentro de ABRAS — Estudio Espacial y Masterización de Escritorio',
   'screenshots.lead':
-    'Explora las pestañas reales de la estación: Selector de Donantes y 11 salas 3D enriquecidas según norma, gráfica OLED 2× con Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz / 9,1 kHz), render offline f32/f64 + CUDA y MKV-a-MKV, y el rack de masterización con Protección Activa <90% de Pico. Haz clic para ampliar.',
+    'Explora las pestañas reales de la estación: Selector de Donantes y 14 salas 3D enriquecidas según norma, gráfica OLED 2× con Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz / 9,1 kHz), render offline f32/f64 + CUDA y MKV-a-MKV, y el rack de masterización con Protección Activa <90% de Pico. Haz clic para ampliar.',
   'screenshots.zoomBtn': 'Ver a tamaño completo',
   'screenshots.modalClose': 'Cerrar vista completa',
 
   'spatial.eyebrow': 'DESTACADO 01 · MOTOR ESPACIAL, EQ DE CALIBRACIÓN Y PIPELINES OFFLINE',
   'spatial.title': 'Salas 3D Según Norma, EQ Room/HpTF, Decodificadores de Objetos y MKV',
   'spatial.lead':
-    'Monitoriza en 11 salas arquitectónicas enriquecidas según norma (racks + nube RFZ BS.1116, bafle/gradas SMPTE y 6 salas de concierto, con opción de esfera estática), elige Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg) o .sofa, ajusta curvas con el Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz, 9,1 kHz) y ejecuta lotes f32/f64 + CUDA, decodificadores de objetos y flujos MKV-a-MKV.',
+    'Monitoriza en 14 salas arquitectónicas enriquecidas según norma (racks + nube RFZ BS.1116, bafle/gradas SMPTE y 6 salas de concierto, con opción de esfera estática), elige Donantes (#1 PP91..#5 PP62 y SOTA-Human-139-Avg) o .sofa, ajusta curvas con el Editor Unificado DIY Target y Paramétrico + Bypass HF del IR Final (4–20 kHz, 9,1 kHz) y ejecuta lotes f32/f64 + CUDA, decodificadores de objetos y flujos MKV-a-MKV.',
 
   'mastering.eyebrow': 'DESTACADO 02 · UPMIXING UNIVERSAL N → M Y MASTERIZACIÓN',
   'mastering.title': 'Matriz de 68 Formatos y Rack de Masterización de 3 Etapas',
@@ -1338,7 +1374,7 @@ const JA_STRINGS: TranslationDict = {
   'hero.titleMain': '規格準拠3Dルーム＆64ch空間スタジオ —',
   'hero.titleAccent': 'イージーモードからマスタリングまで。',
   'hero.tagline':
-    '一般集団ドナー選択（#1 PP91..#5 PP62 & SOTA-Human-139-Avg）、統合DIYターゲット＆パラメトリック帯域エディタ、ユーザー設定可能な最終IR高域バイパス（4–20 kHz、既定9.1 kHz）で60秒校正。BS.1116コントロール室のアウトボードラック＋RFZクラウド・SMPTEスクリーンバッフル/段床・6大コンサートホールを含む規格準拠11空間、68形式アップミックス、f32/f64＋CUDA＆MKV-to-MKV、アクティブ90%ピーク保護付き3段マスタリング、RTバックエンド、ゼロアロケーションVST3/CLAPを統合。',
+    '一般集団ドナー選択（#1 PP91..#5 PP62 & SOTA-Human-139-Avg）、統合DIYターゲット＆パラメトリック帯域エディタ、ユーザー設定可能な最終IR高域バイパス（4–20 kHz、既定9.1 kHz）で60秒校正。BS.1116コントロール室のアウトボードラック＋RFZクラウド・SMPTEスクリーンバッフル/段床・6大コンサートホールを含む規格準拠14空間、68形式アップミックス、f32/f64＋CUDA＆MKV-to-MKV、アクティブ90%ピーク保護付き3段マスタリング、RTバックエンド、ゼロアロケーションVST3/CLAPを統合。',
   'hero.ctaTier1': 'はじめる — Tier 1 イージーモード',
   'hero.ctaExplore': 'スクリーンショットと機能',
   'hero.ctaInstall': 'ビルド済みパッケージを入手',
@@ -1376,20 +1412,29 @@ const JA_STRINGS: TranslationDict = {
   'guides.builtFor': '対象ユーザー：',
 
   'screens.eyebrow': '実機アプリケーションプレビュー · デスクトップ画面',
+  'rooms.credits': 'モデルとテクスチャについて',
+  'rooms.title': '14の音響空間を探索',
+  'rooms.overview': '全景',
+  'rooms.listener': 'リスナー',
+  'rooms.reverse': '反対側',
+  'rooms.detail': '詳細',
+  'rooms.cutaway': '断面',
+  'rooms.map': 'チャンネル配置',
+  'rooms.decay': '目標RT60',
   'screens.title': 'ABRAS の実画面 — デスクトップ空間オーディオ＆マスタリングスタジオ',
   'screens.lead':
-    '主要ワークスペースタブを確認：一般集団ドナー選択＆建築精細化11空間、2倍高OLEDグラフ上の統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz / 9.1 kHz）、f32/f64＋CUDA＆MKV-to-MKVオフラインバッチ、アクティブ90%ピーク振動板保護付き3段マスタリングラック。クリックで全画面拡大できます。',
+    '主要ワークスペースタブを確認：一般集団ドナー選択＆建築精細化14空間、2倍高OLEDグラフ上の統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz / 9.1 kHz）、f32/f64＋CUDA＆MKV-to-MKVオフラインバッチ、アクティブ90%ピーク振動板保護付き3段マスタリングラック。クリックで全画面拡大できます。',
   'screenshots.eyebrow': '実機アプリケーションプレビュー · デスクトップ画面',
   'screenshots.title': 'ABRAS の実画面 — デスクトップ空間オーディオ＆マスタリングスタジオ',
   'screenshots.lead':
-    '主要ワークスペースタブを確認：一般集団ドナー選択＆建築精細化11空間、2倍高OLEDグラフ上の統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz / 9.1 kHz）、f32/f64＋CUDA＆MKV-to-MKVオフラインバッチ、アクティブ90%ピーク振動板保護付き3段マスタリングラック。クリックで全画面拡大できます。',
+    '主要ワークスペースタブを確認：一般集団ドナー選択＆建築精細化14空間、2倍高OLEDグラフ上の統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz / 9.1 kHz）、f32/f64＋CUDA＆MKV-to-MKVオフラインバッチ、アクティブ90%ピーク振動板保護付き3段マスタリングラック。クリックで全画面拡大できます。',
   'screenshots.zoomBtn': 'フルサイズで表示',
   'screenshots.modalClose': '拡大表示を閉じる',
 
   'spatial.eyebrow': '機能紹介 01 · 空間エンジン、校正EQ＆オフラインパイプライン',
   'spatial.title': '規格準拠3Dルーム、Room/HpTF EQ、オブジェクトデコーダ＆MKV処理',
   'spatial.lead':
-    'BS.1116コントロール室ラック＋RFZクラウド・SMPTEスクリーンバッフル/段床・6大コンサートホールを含む規格準拠11空間（静的スフィアへ任意切替可）でモニター。一般集団ドナー（#1 PP91..#5 PP62 & SOTA-Human-139-Avg）または .sofa 読込、統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz、既定9.1 kHz）、f32/f64＋CUDAオフラインバッチ、自動検出オブジェクトデコーダ、MKV-to-MKVに対応。',
+    'BS.1116コントロール室ラック＋RFZクラウド・SMPTEスクリーンバッフル/段床・6大コンサートホールを含む規格準拠14空間（静的スフィアへ任意切替可）でモニター。一般集団ドナー（#1 PP91..#5 PP62 & SOTA-Human-139-Avg）または .sofa 読込、統合DIYターゲット＆パラメトリック帯域エディタ＋最終IR高域バイパス（4–20 kHz、既定9.1 kHz）、f32/f64＋CUDAオフラインバッチ、自動検出オブジェクトデコーダ、MKV-to-MKVに対応。',
 
   'mastering.eyebrow': '機能紹介 02 · 汎用 N → M アップミックス＆マスタリング',
   'mastering.title': '68形式空間ルーティング行列＆3段マスタリングラック',
@@ -1577,7 +1622,7 @@ const JA_STRINGS: TranslationDict = {
 const ZH_STRINGS: TranslationDict = {
   'meta.title': 'ABRAS — 桌面空间音频、3D 虚拟声学房间与母带工作室',
   'meta.description':
-    '面向 Linux 与 Windows 的桌面空间音频工作站：集成通用人群供体选择器（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）的 60 秒简易模式、11 个标准 3D 声学房间、Room/HpTF Fit-to-Target 均衡、68 格式上混、离线 f32/f64 + CUDA 与 MKV-to-MKV 管线、含主动 90% 峰值换能器保护的 3 级母带机架、实时音频后端及开源 VST3/CLAP 插件。',
+    '面向 Linux 与 Windows 的桌面空间音频工作站：集成通用人群供体选择器（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）的 60 秒简易模式、14 个标准 3D 声学房间、Room/HpTF Fit-to-Target 均衡、68 格式上混、离线 f32/f64 + CUDA 与 MKV-to-MKV 管线、含主动 90% 峰值换能器保护的 3 级母带机架、实时音频后端及开源 VST3/CLAP 插件。',
 
   'skip.content': '跳至正文',
   'nav.brandPill': 'LINUX 与 WINDOWS',
@@ -1647,7 +1692,7 @@ const ZH_STRINGS: TranslationDict = {
   'hero.titleMain': '规范级 3D 声学房间与 64 声道空间工作室 —',
   'hero.titleAccent': '从简易模式到专业母带。',
   'hero.tagline':
-    '借助通用人群供体选择器（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）、统一 DIY 目标与参量频段编辑器及可调最终 IR 高频旁通（4–20 kHz，默认 9.1 kHz）60 秒完成校准，或深入 11 个建筑精细化规范 3D 房间（BS.1116 控制室机架 + RFZ 吸声云、SMPTE 银幕障板/阶梯坐席与 6 大音乐厅）、68 格式上混、离线 f32/f64 + CUDA 与 MKV-to-MKV、含主动 90% 峰值换能器保护的 3 级母带、原生实时后端与零分配 VST3/CLAP 插件。',
+    '借助通用人群供体选择器（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）、统一 DIY 目标与参量频段编辑器及可调最终 IR 高频旁通（4–20 kHz，默认 9.1 kHz）60 秒完成校准，或深入 14 个建筑精细化规范 3D 房间（BS.1116 控制室机架 + RFZ 吸声云、SMPTE 银幕障板/阶梯坐席与 6 大音乐厅）、68 格式上混、离线 f32/f64 + CUDA 与 MKV-to-MKV、含主动 90% 峰值换能器保护的 3 级母带、原生实时后端与零分配 VST3/CLAP 插件。',
   'hero.ctaTier1': '快速上手 — 一级简易模式',
   'hero.ctaExplore': '浏览截图与全部功能',
   'hero.ctaInstall': '下载预编译构建',
@@ -1685,20 +1730,29 @@ const ZH_STRINGS: TranslationDict = {
   'guides.builtFor': '适用人群：',
 
   'screens.eyebrow': '实机界面预览 · 真实桌面截图',
+  'rooms.credits': '模型与纹理说明',
+  'rooms.title': '探索 14 个声学空间',
+  'rooms.overview': '全景',
+  'rooms.listener': '听音位',
+  'rooms.reverse': '反向视角',
+  'rooms.detail': '细节',
+  'rooms.cutaway': '剖面',
+  'rooms.map': '声道布局',
+  'rooms.decay': '目标 RT60',
   'screens.title': '深入 ABRAS — 真实桌面空间音频与母带工作区',
   'screens.lead':
-    '查看桌面工作站核心标签页：通用人群供体选择器与 11 个建筑精细化规范 3D 房间、2× 高度 OLED 统一 DIY 目标与参量频段编辑器及最终 IR 高频旁通（4–20 kHz / 9.1 kHz）、离线 f32/f64 + CUDA 与 MKV-to-MKV 批处理管线，以及含主动 90% 峰值换能器保护的 3 级母带机架。点击任意截图查看大图。',
+    '查看桌面工作站核心标签页：通用人群供体选择器与 14 个建筑精细化规范 3D 房间、2× 高度 OLED 统一 DIY 目标与参量频段编辑器及最终 IR 高频旁通（4–20 kHz / 9.1 kHz）、离线 f32/f64 + CUDA 与 MKV-to-MKV 批处理管线，以及含主动 90% 峰值换能器保护的 3 级母带机架。点击任意截图查看大图。',
   'screenshots.eyebrow': '实机界面预览 · 真实桌面截图',
   'screenshots.title': '深入 ABRAS — 真实桌面空间音频与母带工作区',
   'screenshots.lead':
-    '查看桌面工作站核心标签页：通用人群供体选择器与 11 个建筑精细化规范 3D 房间、2× 高度 OLED 统一 DIY 目标与参量频段编辑器及最终 IR 高频旁通（4–20 kHz / 9.1 kHz）、离线 f32/f64 + CUDA 与 MKV-to-MKV 批处理管线，以及含主动 90% 峰值换能器保护的 3 级母带机架。点击任意截图查看大图。',
+    '查看桌面工作站核心标签页：通用人群供体选择器与 14 个建筑精细化规范 3D 房间、2× 高度 OLED 统一 DIY 目标与参量频段编辑器及最终 IR 高频旁通（4–20 kHz / 9.1 kHz）、离线 f32/f64 + CUDA 与 MKV-to-MKV 批处理管线，以及含主动 90% 峰值换能器保护的 3 级母带机架。点击任意截图查看大图。',
   'screenshots.zoomBtn': '查看完整大图',
   'screenshots.modalClose': '关闭大图查看',
 
   'spatial.eyebrow': '核心展示 01 · 空间引擎、校准均衡与离线管线',
   'spatial.title': '规范级 3D 房间、Room/HpTF EQ、对象解码桥接与 MKV 管线',
   'spatial.lead':
-    '在 11 个建筑精细化物理规范空间（BS.1116 控制室机架 + RFZ 吸声云、SMPTE 银幕障板/阶梯坐席与 6 大音乐厅，可切回静态球面）中监听，选用供体（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）或导入 .sofa，使用统一 DIY 目标与参量频段编辑器 + 最终 IR 高频旁通（4–20 kHz，默认 9.1 kHz）精修响应，并运行 f32/f64 + CUDA 批处理、自动发现对象解码器及 MKV-to-MKV 影视管线。',
+    '在 14 个建筑精细化物理规范空间（BS.1116 控制室机架 + RFZ 吸声云、SMPTE 银幕障板/阶梯坐席与 6 大音乐厅，可切回静态球面）中监听，选用供体（#1 PP91..#5 PP62 与 SOTA-Human-139-Avg）或导入 .sofa，使用统一 DIY 目标与参量频段编辑器 + 最终 IR 高频旁通（4–20 kHz，默认 9.1 kHz）精修响应，并运行 f32/f64 + CUDA 批处理、自动发现对象解码器及 MKV-to-MKV 影视管线。',
 
   'mastering.eyebrow': '核心展示 02 · 通用 N → M 上混与母带套件',
   'mastering.title': '68 格式空间路由矩阵与 3 级母带处理机架',

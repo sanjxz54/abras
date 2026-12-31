@@ -1,0 +1,19 @@
+ABRAS room gallery
+
+These 84 views show original Blender interiors built for ABRAS. The venue
+studies interpret architectural references. The dimensions and RT60 values
+describe the acoustic models. Venue names indicate design references and
+do not imply endorsement. The channel maps illustrate a 9.1.6 layout.
+ABRAS positions the cabinets for the layout you select.
+
+Two Poly Haven textures appear in the Control Room artwork.
+
+Walnut Veneer 02 by Jenelle van Heerden
+https://polyhaven.com/a/walnut_veneer_02
+
+Poly Wool Herringbone photographed by colormass and processed by Rico Cilliers
+https://polyhaven.com/a/poly_wool_herringbone
+
+Both textures are available under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/license

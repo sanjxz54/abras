@@ -35,12 +35,12 @@ export const APP_SCREENSHOTS: readonly AppScreenshotItem[] = [
     badge: 'LIVE WORKSPACE · DONOR PICKER & SPEC-ACCURATE ROOMS',
     title: 'General-Population Donor Picker, 11 Architectural Rooms & Spec-Accurate 3D Placement',
     caption:
-      'Pick #1 PP91–#5 PP62 measured human heads for 3D localization or SOTA-Human-139-Avg for ultra-neutral stereo reference (or import existing .sofa files), switch across 11 enriched physical-standard rooms (BS.1116 sightline-clear outboard racks + RFZ cloud, SMPTE screen baffle/seating risers, and 6 distinct concert halls) with opt-out room-spec placement, and inspect live speaker geometry.',
+      'Pick #1 PP91–#5 PP62 measured human heads for 3D localization or SOTA-Human-139-Avg for ultra-neutral stereo reference (or import existing .sofa files), switch across 14 enriched physical-standard rooms (BS.1116 sightline-clear outboard racks + RFZ cloud, SMPTE screen baffle/seating risers, and 6 distinct concert halls) with opt-out room-spec placement, and inspect live speaker geometry.',
     src: 'screenshots/app-sound-donor-room.webp',
-    alt: 'ABRAS desktop studio showing the General-Population Donor Picker, 11 architectural rooms, and spec-accurate 3D speaker placement viewport',
+    alt: 'ABRAS desktop studio showing the General-Population Donor Picker, 14 architectural rooms, and spec-accurate 3D speaker placement viewport',
     highlights: [
       'General-Population Donor Picker (#1 PP91–#5 PP62, SOTA-Human-139-Avg) + .sofa import',
-      '11 enriched rooms: BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers & 6 concert halls (Musikverein, Boston, Concertgebouw, Wigmore, Carnegie, Basel Stadtcasino)',
+      '14 enriched rooms: BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers & 6 concert halls (Musikverein, Boston, Concertgebouw, Wigmore, Carnegie, Basel Stadtcasino)',
       'Exact room-spec speaker coordinates & dynamic FDTD grid tiers (preview/standard/production/ultra) with opt-out toggle to manual distance & static sphere',
     ],
   },
@@ -142,7 +142,7 @@ export const GUIDE_TIERS: readonly GuideTierSpec[] = [
       {
         num: '01',
         title: 'Choose Playback Gear & Spec-Accurate Architectural Room',
-        detail: 'Pick headphones or a stereo desk speaker pair, then choose from 11 enriched architectural spaces placing every speaker at its physical room-standard 3D position — including sightline-clear ControlRoom BS.1116 outboard racks + RFZ cloud, SMPTE ST 202 screen baffle/seating risers, and 6 distinct concert halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall, Carnegie Hall, Basel Stadtcasino) — with an opt-out toggle for manual speaker distance and the classic static sphere, plus 3 design venues or anechoic mode.',
+        detail: 'Pick headphones or a stereo desk speaker pair, then choose from 14 enriched architectural spaces placing every speaker at its physical room-standard 3D position — including sightline-clear ControlRoom BS.1116 outboard racks + RFZ cloud, SMPTE ST 202 screen baffle/seating risers, and 6 distinct concert halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall, Carnegie Hall, Basel Stadtcasino) — with an opt-out toggle for manual speaker distance and the classic static sphere, plus 3 design venues or anechoic mode.',
         tag: 'ROOM-SPEC WIZARD',
       },
       {
@@ -166,13 +166,13 @@ export const GUIDE_TIERS: readonly GuideTierSpec[] = [
     ],
     highlights: [
       { label: 'Setup Time', value: '< 60 sec', accent: 'teal' },
-      { label: 'Room-Spec Presets', value: '11 Rooms + 3 Venues', accent: 'mint' },
+      { label: 'Room-Spec Presets', value: '14 detailed rooms', accent: 'mint' },
       { label: 'Donor Profiles', value: 'PP91–PP62 + 139-Avg', accent: 'indigo' },
       { label: 'Portable Export', value: 'HeSuVi + Eq APO', accent: 'amber' },
     ],
     checklistTitle: 'What Easy Mode Configures Automatically',
     checklist: [
-      'Spec-accurate per-room speaker placement across 11 enriched architectural rooms & dynamic FDTD grid tiers (opt-out unlocks static sphere)',
+      'Spec-accurate per-room speaker placement across 14 enriched architectural rooms & dynamic FDTD grid tiers (opt-out unlocks static sphere)',
       'General-Population Donor Picker (#1 PP91–#5 PP62 or SOTA-Human-139-Avg) plus existing .sofa file import',
       'Room Correction, HpTF, unified DIY Target & Parametric Band Editor (10-band octave trims + parametric bands) & Final IR HF Bypass (4–20 kHz, default 9.1 kHz)',
       'Live loudness-matched Wet (A) vs. Dry (B) audition, Active 90%-Peak Transducer Protection & double-blind ABX ready anytime',
@@ -202,7 +202,7 @@ export const GUIDE_TIERS: readonly GuideTierSpec[] = [
       {
         num: '01',
         title: 'Spec-Accurate Per-Room Placement (Opt-Out) & Custom 3D Geometry',
-        detail: 'All 11 enriched architectural rooms place every speaker at its physical room-standard 3D position — ControlRoom BS.1116 sightline-clear outboard racks + RFZ cloud, SMPTE ST 202 screen baffle/seating risers + overhead truss, and 6 distinct concert halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall, Carnegie Hall, Basel Stadtcasino) — across dynamic FDTD grid tiers (preview/standard/production/ultra), with one-click opt-out to manual Speaker distance & static sphere or .obj/.ply/.stl/.gltf/.glb/--room-json + DIY [W × D × H] cabinets.',
+        detail: 'All 14 enriched architectural rooms place every speaker at its physical room-standard 3D position — ControlRoom BS.1116 sightline-clear outboard racks + RFZ cloud, SMPTE ST 202 screen baffle/seating risers + overhead truss, and 6 distinct concert halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall, Carnegie Hall, Basel Stadtcasino) — across dynamic FDTD grid tiers (preview/standard/production/ultra), with one-click opt-out to manual Speaker distance & static sphere or .obj/.ply/.stl/.gltf/.glb/--room-json + DIY [W × D × H] cabinets.',
         tag: '3D VIEWPORT',
       },
       {
@@ -333,23 +333,23 @@ export const SPATIAL_ROOM_CARDS: readonly StudioCardItem[] = [
     slot: 'SP-01',
     category: 'Spec-Accurate Rooms',
     accent: 'teal',
-    title: '11 Enriched Architectural Rooms & Spec-Accurate Placement (Opt-Out)',
+    title: '14 detailed rooms with adjustable speaker placement',
     description:
-      'All 11 room presets pair bit-exact room-standard speaker coordinates and dynamic FDTD grid resolutions (preview/standard/production/ultra) with spec-accurate architecture: sightline-clear ControlRoom BS.1116 outboard racks + RFZ cloud, SMPTE ST 202 screen baffle/seating risers, and 6 distinct concert halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall, Carnegie Hall, Basel Stadtcasino) — plus an opt-out toggle to manual Speaker distance and classic static sphere.',
+      'Choose a studio, stage, lecture theatre, church or concert hall. With Detailed room and interiors enabled, headphone room EQ and offline rendering use the architectural mesh, furnishings and active speaker cabinets. Switch off interiors to hear the shell alone with the speakers in place.',
     badges: ['BS.1116 RFZ + SMPTE Baffle/Risers', '6 Distinct Concert Halls', 'Dynamic FDTD Grid + Opt-Out'],
     spec: {
       id: 'virtual-rooms',
       tierBadge: 'SPATIAL ENGINE · SPEC-ACCURATE ROOMS',
-      title: '11 Enriched Architectural Rooms & Spec-Accurate Placement (Opt-Out)',
+      title: '14 detailed rooms with adjustable speaker placement',
       summary:
-        'Physical room-standard speaker coordinates, spec-accurate interior architectural enrichment, and exact dynamic FDTD grid tiers across all 11 presets, with instant opt-out to classic static sphere placement.',
+        'The gallery shows the 14 room designs from six angles. Dimensions and decay targets describe the simulations. Your playback layout determines which speakers are active.',
       highlights: [
         'ControlRoom BS.1116 nearfield monitoring with sightline-clear outboard equipment racks and overhead RFZ acoustic cloud; Theater Stage, Lecture Theatre, and Cinema with SMPTE ST 202 perforated screen baffle, tiered seating risers, surround rails, and overhead trusses.',
         '6 distinct concert hall architectures modeled individually: Vienna Musikverein, Boston Symphony Hall, Amsterdam Concertgebouw, London Wigmore Hall, New York Carnegie Hall, and Basel Stadtcasino.',
-        'Exact per-room dynamic FDTD grid spacings (preview 11.50 cm, standard 7.18 cm, production 4.93 cm, ultra 3.83 cm) alongside 3 design venues (StoneChurch, ScoringStage, ChamberHall), anechoic mode, and one-click opt-out to manual distance & uniform static sphere.',
+        'Exact per-room dynamic FDTD grid spacings (preview 11.50 cm, standard 7.18 cm, production 4.93 cm, ultra 3.83 cm) including 3 design venues (StoneChurch, ScoringStage, ChamberHall), anechoic mode, and one-click opt-out to manual distance & uniform static sphere.',
       ],
       codeLang: 'CLI · ROOM PRESET SWITCH',
-      codeSnippet: 'abras list-sources && abras set-room control-room',
+      codeSnippet: 'abras --detailed-room control-room --room-quality production -o furnished input.wav',
       boundaryNote: 'Only public source IDs, room descriptors, generations, and latency counts cross the client wire.',
     },
   },
@@ -863,7 +863,7 @@ export const PDC_STAGE_ROWS: readonly PdcStageRow[] = [
 
 export const PLUGIN_TABS: readonly { id: string; label: string; summary: string }[] = [
   { id: 'easy', label: 'Easy', summary: 'Guided 2-step setup wizard, General-Population Donor Picker, headphone/room pairing, and instant profile synthesis.' },
-  { id: 'room', label: 'Room & Speakers', summary: '11 enriched spec-accurate rooms (BS.1116 RFZ + racks, SMPTE baffle/risers, 6 concert halls, opt-out sphere) + 3 venues, 3D import, DIY cabinets & 44-ch BRIRs.' },
+  { id: 'room', label: 'Room & Speakers', summary: '14 enriched spec-accurate rooms (BS.1116 RFZ + racks, SMPTE baffle/risers, 6 concert halls, opt-out sphere), 3D import, DIY cabinets & 44-ch BRIRs.' },
   { id: 'head', label: 'Head & HpTF EQ', summary: 'General-Population Donor Picker (#1 PP91–#5 PP62, SOTA-Human-139-Avg, .sofa import), unified DIY Target (10-band octave trims) & Parametric Band Editor, and Final IR High-Frequency Bypass (4–20 kHz, default 9.1 kHz).' },
   { id: 'upmix', label: 'Upmix (N -> M)', summary: '68-format (1..64 ch) upmixer with Exact Fold-Down Lock, auto-discovered object decoders (harletty/orender/truehdd), dialogue protection, 3-band LFE, zone solo/mute & goniometer.' },
   { id: 'master', label: 'Mastering', summary: 'Unmask EQ, Detail & Contrast (3 engines, 9-band curve), 8-style True-Peak Limiter with Steering/Ducking & dither, and Active 90%-Peak Transducer Protection.' },

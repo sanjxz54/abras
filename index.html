@@ -355,7 +355,7 @@
             <span class="hero__accent" data-i18n="hero.titleAccent">Easy Mode to Mastering Pro.</span>
           </h1>
           <p class="hero__tagline" data-i18n="hero.tagline">
-            Calibrate headphones and studio rooms in 60 seconds with the General-Population Donor Picker, unified DIY Target &amp; Parametric Band Editor, and Final IR High-Frequency Bypass (4&ndash;20 kHz, default 9.1 kHz), or step into 11 enriched physical-standard 3D rooms (BS.1116 ControlRoom RFZ/racks, SMPTE baffle/risers &amp; 6 concert halls), 68-format upmixing with auto-discovered object decoders, offline f32/f64 + CUDA &amp; MKV-to-MKV movie pipelines, 3-stage mastering with Active 90%-Peak Transducer Protection, native RT backends, and zero-allocation VST3 &amp; CLAP plugins.
+            Calibrate headphones and studio rooms in 60 seconds with the General-Population Donor Picker, unified DIY Target &amp; Parametric Band Editor, and Final IR High-Frequency Bypass (4&ndash;20 kHz, default 9.1 kHz), or step into 14 enriched physical-standard 3D rooms (BS.1116 ControlRoom RFZ/racks, SMPTE baffle/risers &amp; 6 concert halls), 68-format upmixing with auto-discovered object decoders, offline f32/f64 + CUDA &amp; MKV-to-MKV movie pipelines, 3-stage mastering with Active 90%-Peak Transducer Protection, native RT backends, and zero-allocation VST3 &amp; CLAP plugins.
           </p>
 
           <div class="hero__actions">
@@ -458,7 +458,7 @@
           <h2 id="screenshots-heading" class="section-title" data-i18n="screens.title">Inside ABRAS &mdash; Real Desktop Studio &amp; Mastering Workspace</h2>
         </div>
         <p class="section-lead" data-i18n="screens.lead">
-          Inspect the live desktop workstation tabs: General-Population Donor Picker &amp; 11 enriched spec-accurate 3D rooms, 2&times; tall OLED unified DIY Target &amp; Parametric Band Editor with Final IR High-Frequency Bypass (4&ndash;20 kHz / 9.1 kHz), offline f32/f64 + CUDA &amp; MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.
+          Inspect the live desktop workstation tabs: General-Population Donor Picker &amp; 14 enriched spec-accurate 3D rooms, 2&times; tall OLED unified DIY Target &amp; Parametric Band Editor with Final IR High-Frequency Bypass (4&ndash;20 kHz / 9.1 kHz), offline f32/f64 + CUDA &amp; MKV-to-MKV batch pipelines, and the 3-stage mastering rack with Active 90%-Peak Transducer Protection. Click any preview to zoom full-size.
         </p>
       </div>
 
@@ -476,10 +476,26 @@
           <h2 id="spatial-heading" class="section-title" data-i18n="spatial.title">Spec-Accurate 3D Rooms, Room/HpTF EQ, Object Decoders &amp; MKV Pipelines</h2>
         </div>
         <p class="section-lead" data-i18n="spatial.lead">
-          Monitor inside 11 enriched room-standard architectural spaces (BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers &amp; 6 concert halls, with opt-out static sphere), select General-Population Donors (#1 PP91&ndash;#5 PP62 &amp; SOTA-Human-139-Avg) or import .sofa files, shape curves with the unified DIY Target &amp; Parametric Band Editor + Final IR High-Frequency Bypass (4&ndash;20 kHz, default 9.1 kHz), and run offline f32/f64 + CUDA batch, auto-discovered object decoders, and MKV-to-MKV movie pipelines.
+          Monitor inside 14 enriched room-standard architectural spaces (BS.1116 ControlRoom outboard racks + RFZ cloud, SMPTE screen baffle/risers &amp; 6 concert halls, with opt-out static sphere), select General-Population Donors (#1 PP91&ndash;#5 PP62 &amp; SOTA-Human-139-Avg) or import .sofa files, shape curves with the unified DIY Target &amp; Parametric Band Editor + Final IR High-Frequency Bypass (4&ndash;20 kHz, default 9.1 kHz), and run offline f32/f64 + CUDA batch, auto-discovered object decoders, and MKV-to-MKV movie pipelines.
         </p>
       </div>
 
+      <div class="rack-panel room-gallery" id="room-gallery">
+        <div class="room-gallery__toolbar">
+          <div>
+            <h3 id="room-gallery-title" class="card-title" data-i18n="rooms.title">Explore 14 acoustic rooms</h3>
+            <a class="room-gallery__credits" href="%BASE_URL%rooms/credits.txt" target="_blank" rel="noopener" data-i18n="rooms.credits">About the models and textures</a>
+          </div>
+          <select class="room-select" id="room-gallery-select" aria-labelledby="room-gallery-title"></select>
+        </div>
+        <a id="room-gallery-open" href="%BASE_URL%rooms/control-room/1.webp" target="_blank" rel="noopener">
+          <img id="room-gallery-image" src="%BASE_URL%rooms/control-room/1.webp" loading="lazy" decoding="async" alt="Control Room · Overview">
+        </a>
+        <div class="room-gallery__toolbar">
+          <div class="room-gallery__views" id="room-gallery-views"></div>
+          <output id="room-gallery-metrics" for="room-gallery-select"></output>
+        </div>
+      </div>
       <div id="spatial-rooms-grid" class="card-grid card-grid--4"></div>
     </section>
 

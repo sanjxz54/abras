@@ -67,6 +67,8 @@ import {
   type StudioCardItem,
 } from './data';
 
+import { setupRoomGallery } from './room-gallery';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const copyTimers = new WeakMap<HTMLButtonElement, number>();
 
@@ -1538,6 +1540,7 @@ function setupHrtfBenchmark(): void {
 }
 
 export function setupSections(): void {
+  setupRoomGallery();
   setupInteractiveGuides();
   setupScreenshotsShowcase();
   setupLocalizedCardGrid('spatial-rooms-grid', 'spatial', SPATIAL_ROOM_CARDS);
