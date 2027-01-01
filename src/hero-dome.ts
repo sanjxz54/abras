@@ -2,8 +2,8 @@
  * Interactive Hero 3D Spatial Constellation widget (Room Acoustics + Speaker Array).
  *
  * Renders a drag-orbitable 3D perspective acoustic scene combining:
- *  - 12 ABRAS desktop app rooms (Anechoic free-field geodesic dome + 11 accurately
- *    proportioned [L x W x H] wireframe architectural rooms from ITU-R BS.1116
+ *  - 15 scenes (Anechoic free-field geodesic dome + 14 accurately
+ *    proportioned [L x W x H] Blender interiors from ITU-R BS.1116
  *    Control Room through Musikverein and Carnegie Hall)
  *  - Bit-exact W1 per-room speaker placement ('room-spec', default, synced directly
  *    from compiled Rust `resolve_speakers` + `GridPlan::resolve`) vs. opt-out
@@ -18,6 +18,7 @@
  * auto-pause when offscreen, hidden, overlaid, or when prefers-reduced-motion
  * is active.
  */
+import { createRoomMesh } from './room-mesh';
 import { getUxSnapshot, type ColorTone } from './ux-settings';
 import { t } from './i18n';
 import {
@@ -219,6 +220,9 @@ export const HERO_ROOMS: readonly HeroRoomSpec[] = [
     2.00,
     'Vienna Grosser Saal — narrow golden shoebox proportions with gilded side galleries and strong early lateral energy.',
   ),
+  makeRoomSpec('scoring-stage', 'studio', 'Scoring Stage', 1.2, 'Orchestral recording stage.'),
+  makeRoomSpec('stone-church', 'hall', 'Stone Church', 4, 'Long reflections from stone walls.'),
+  makeRoomSpec('chamber-hall', 'hall', 'Chamber Hall', 1.6, 'A recital space for small ensembles.'),
 ];
 
 function sphNode(label: string, azDeg: number, elDeg: number, layer: SpeakerLayer): SpeakerNode3D {
@@ -971,8 +975,8 @@ export function startHeroDome(
     };
   };
 
-  let yaw = 0.56;
-  let pitch = 0.36;
+  let yaw = 2.55;
+  let pitch = 0.52;
   let targetYaw = yaw;
   let targetPitch = pitch;
   let dragging = false;
@@ -1009,7 +1013,7 @@ export function startHeroDome(
 
     const persp = 3.05 / (3.05 - rz * 0.72);
     return {
-      sx: cx + rx * unitScale * persp,
+      sx: cx - rx * unitScale * persp,
       sy: cy - ry * unitScale * persp,
       depth: rz,
       scale: persp,
@@ -1145,7 +1149,6 @@ export function startHeroDome(
   const drawFrame = (): void => {
     const ux = getUxSnapshot();
     const pal = getDomePalette(ux.tone, ux.isLight);
-    const gridSpec = getRoomGridSpec(activeRoom, activeGridTier);
     const gridResCm = computeDynamicGridResCm(activeRoom, activeGridTier);
 
     ctx.save();
@@ -1153,10 +1156,10 @@ export function startHeroDome(
     ctx.clearRect(0, 0, width, height);
 
     const cx = width * 0.5;
-    const cy = height * 0.52;
+    const cy = height * 0.435;
     const unitScale = activeRoom.freeField
       ? Math.min(width / 3.45, height / 2.85)
-      : Math.min(width / 2.95, height / 2.42);
+      : Math.min(width / 3.25, height / 3.2);
     const placedLabels: LabelBox[] = [];
 
     // Subtle acoustic core glow
@@ -1228,386 +1231,391 @@ export function startHeroDome(
           : Math.min(hx * 0.80, hy * 0.84, hz * 0.72);
       frontAnchor = { x: 0, y: hy * 0.94, z: hz };
 
-      // 8 room corners: 0..3 floor (-hy), 4..7 ceiling (+hy)
-      // +Z is front stage wall, -Z is rear wall, -X left, +X right
-      const corners3D: readonly [number, number, number][] = [
-        [-hx, -hy, hz],  // 0: front-left-floor
-        [hx, -hy, hz],   // 1: front-right-floor
-        [hx, -hy, -hz],  // 2: back-right-floor
-        [-hx, -hy, -hz], // 3: back-left-floor
-        [-hx, hy, hz],   // 4: front-left-ceil
-        [hx, hy, hz],    // 5: front-right-ceil
-        [hx, hy, -hz],   // 6: back-right-ceil
-        [-hx, hy, -hz],  // 7: back-left-ceil
-      ];
-      const corners = corners3D.map(([x, y, z]) => project3D(x, y, z, unitScale, cx, cy));
+      if (!mesh?.draw(ctx, width, height, unitScale, cx, cy, yaw, pitch)) {
+        // 8 room corners: 0..3 floor (-hy), 4..7 ceiling (+hy)
+        // +Z is front stage wall, -Z is rear wall, -X left, +X right
+        const corners3D: readonly [number, number, number][] = [
+          [-hx, -hy, hz],  // 0: front-left-floor
+          [hx, -hy, hz],   // 1: front-right-floor
+          [hx, -hy, -hz],  // 2: back-right-floor
+          [-hx, -hy, -hz], // 3: back-left-floor
+          [-hx, hy, hz],   // 4: front-left-ceil
+          [hx, hy, hz],    // 5: front-right-ceil
+          [hx, hy, -hz],   // 6: back-right-ceil
+          [-hx, hy, -hz],  // 7: back-left-ceil
+        ];
+        const corners = corners3D.map(([x, y, z]) => project3D(x, y, z, unitScale, cx, cy));
 
-      // 1. Translucent floor plane
-      ctx.beginPath();
-      ctx.moveTo(corners[0].sx, corners[0].sy);
-      ctx.lineTo(corners[1].sx, corners[1].sy);
-      ctx.lineTo(corners[2].sx, corners[2].sy);
-      ctx.lineTo(corners[3].sx, corners[3].sy);
-      ctx.closePath();
-      ctx.fillStyle = pal.floorRgba(ux.isLight ? 0.07 : 0.06);
-      ctx.fill();
-
-      // 2. Subtle perspective floor grid (proportioned to room & dynamic FDTD grid resolution)
-      const gridScaleFactor = clamp(6.0 / Math.max(2.5, gridResCm), 0.55, 1.55);
-      const gridX = Math.max(3, Math.min(8, Math.round((activeRoom.widthM / 4 + 2) * gridScaleFactor)));
-      const gridZ = Math.max(4, Math.min(10, Math.round((activeRoom.lengthM / 5 + 2) * gridScaleFactor)));
-      ctx.strokeStyle = pal.wireRgba(ux.isLight ? 0.22 : 0.16);
-      ctx.lineWidth = 0.85;
-      ctx.beginPath();
-      for (let i = 1; i < gridX; i += 1) {
-        const x = -hx + (i / gridX) * hx * 2;
-        const p0 = project3D(x, -hy, -hz, unitScale, cx, cy);
-        const p1 = project3D(x, -hy, hz, unitScale, cx, cy);
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-      }
-      for (let i = 1; i < gridZ; i += 1) {
-        const z = -hz + (i / gridZ) * hz * 2;
-        const p0 = project3D(-hx, -hy, z, unitScale, cx, cy);
-        const p1 = project3D(hx, -hy, z, unitScale, cx, cy);
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-      }
-      ctx.stroke();
-
-      // 2b. Subtle dynamic FDTD solver voxel ticks along floor perimeter & front-left height ruler
-      const tickX = Math.max(6, Math.min(14, Math.round(18 / Math.sqrt(Math.max(2.5, gridResCm)) * 1.6)));
-      const tickZ = Math.max(6, Math.min(16, Math.round(tickX * (activeRoom.lengthM / Math.max(1, activeRoom.widthM)))));
-      const tickY = Math.max(4, Math.min(10, Math.round(tickX * (activeRoom.heightM / Math.max(1, activeRoom.widthM)))));
-      const tickLenX = hx * 0.065;
-      const tickLenZ = hz * 0.055;
-      ctx.strokeStyle = pal.accentRgba(ux.isLight ? 0.34 : 0.28);
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      for (let i = 1; i < tickX; i += 1) {
-        const x = -hx + (i / tickX) * hx * 2;
-        const p0 = project3D(x, -hy, hz, unitScale, cx, cy);
-        const p1 = project3D(x, -hy, hz - tickLenZ, unitScale, cx, cy);
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-      }
-      for (let i = 1; i < tickZ; i += 1) {
-        const z = -hz + (i / tickZ) * hz * 2;
-        const p0 = project3D(-hx, -hy, z, unitScale, cx, cy);
-        const p1 = project3D(-hx + tickLenX, -hy, z, unitScale, cx, cy);
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-      }
-      for (let i = 1; i < tickY; i += 1) {
-        const y = -hy + (i / tickY) * hy * 2;
-        const p0 = project3D(-hx, y, hz, unitScale, cx, cy);
-        const p1 = project3D(-hx + tickLenX * 0.85, y, hz, unitScale, cx, cy);
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-      }
-      ctx.stroke();
-
-      // 3. Highlighted Front Stage / Screen Wall (+Z face: corners 0, 1, 5, 4)
-      ctx.beginPath();
-      ctx.moveTo(corners[0].sx, corners[0].sy);
-      ctx.lineTo(corners[1].sx, corners[1].sy);
-      ctx.lineTo(corners[5].sx, corners[5].sy);
-      ctx.lineTo(corners[4].sx, corners[4].sy);
-      ctx.closePath();
-      ctx.fillStyle = pal.accentRgba(ux.isLight ? 0.11 : 0.09);
-      ctx.fill();
-
-      // 4. Depth-cued wireframe room edges
-      for (const [aIdx, bIdx] of ROOM_EDGES) {
-        const a = corners[aIdx];
-        const b = corners[bIdx];
-        const avgDepth = (a.depth + b.depth) * 0.5;
-        const isFrontWall =
-          (aIdx === 0 || aIdx === 1 || aIdx === 4 || aIdx === 5) &&
-          (bIdx === 0 || bIdx === 1 || bIdx === 4 || bIdx === 5);
-        const alpha = isFrontWall
-          ? 0.52 + Math.max(0, avgDepth * 0.25)
-          : 0.24 + Math.max(0, (avgDepth + 1) * 0.16);
+        // 1. Translucent floor plane
         ctx.beginPath();
-        ctx.moveTo(a.sx, a.sy);
-        ctx.lineTo(b.sx, b.sy);
-        ctx.strokeStyle = isFrontWall
-          ? pal.accentRgba(Math.min(0.85, alpha))
-          : pal.wireRgba(Math.min(0.65, alpha));
-        ctx.lineWidth = isFrontWall ? 1.55 : 1.05;
-        ctx.stroke();
-      }
+        ctx.moveTo(corners[0].sx, corners[0].sy);
+        ctx.lineTo(corners[1].sx, corners[1].sy);
+        ctx.lineTo(corners[2].sx, corners[2].sy);
+        ctx.lineTo(corners[3].sx, corners[3].sy);
+        ctx.closePath();
+        ctx.fillStyle = pal.floorRgba(ux.isLight ? 0.07 : 0.06);
+        ctx.fill();
 
-      // 5. Placement-mode architectural cues (W1B) & bit-exact W1 speaker coordinates
-      if (activePlacementMode === 'room-spec') {
-        if (m.archetype === 'control_studio') {
-          // Nearfield monitoring console + sightline-clear outboard racks + RFZ overhead cloud
-          const deskW = m.studioRx * 0.48;
-          const deskZ0 = m.listenerZ + (m.studioZFront - m.listenerZ) * 0.24;
-          const deskZ1 = m.listenerZ + (m.studioZFront - m.listenerZ) * 0.50;
-          const deskY = -m.hy + (m.listenerY + m.hy) * 0.62;
-          drawQuad3D(
-            [
-              { x: -deskW, y: deskY, z: deskZ0 },
-              { x: deskW, y: deskY, z: deskZ0 },
-              { x: deskW, y: deskY, z: deskZ1 },
-              { x: -deskW, y: deskY, z: deskZ1 },
-            ],
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(ux.isLight ? 0.12 : 0.10),
-            pal.wireRgba(0.38),
-            0.95,
-          );
-          // Sightline-clear outboard equipment racks flanking behind monitor triangle
-          if (activeRoom.id === 'control-room') {
-            const rackY = -m.hy + (m.listenerY + m.hy) * 0.68;
-            const rackZ0 = m.listenerZ - m.hz * 0.28;
-            const rackZ1 = m.listenerZ - m.hz * 0.04;
-            for (const side of [-1, 1] as const) {
-              drawQuad3D(
-                [
-                  { x: side * m.hx * 0.94, y: rackY, z: rackZ0 },
-                  { x: side * m.hx * 0.78, y: rackY, z: rackZ0 },
-                  { x: side * m.hx * 0.78, y: rackY, z: rackZ1 },
-                  { x: side * m.hx * 0.94, y: rackY, z: rackZ1 },
-                ],
-                unitScale,
-                cx,
-                cy,
-                pal.amberRgba(ux.isLight ? 0.10 : 0.08),
-                pal.amberRgba(0.36),
-                0.85,
-              );
-            }
-          }
-          // Overhead RFZ acoustic cloud frame
-          const cloudX = m.studioRx * 0.72;
-          drawQuad3D(
-            [
-              { x: -cloudX, y: m.studioYCeil, z: m.studioZRear },
-              { x: cloudX, y: m.studioYCeil, z: m.studioZRear },
-              { x: cloudX, y: m.studioYCeil, z: m.studioZFront },
-              { x: -cloudX, y: m.studioYCeil, z: m.studioZFront },
-            ],
-            unitScale,
-            cx,
-            cy,
-            pal.secondaryRgba(ux.isLight ? 0.06 : 0.05),
-            pal.secondaryRgba(0.34),
-            0.9,
-            [3, 4],
-          );
-          // Exact ITU ±30° stereo sightlines to W1 FL/FR positions
-          const w1Fl = resolveW1Speaker(activeRoom.id, '5.1', 'L')?.normalized;
-          const w1Fr = resolveW1Speaker(activeRoom.id, '5.1', 'R')?.normalized;
-          if (w1Fl && w1Fr) {
-            drawSegment3D(
-              { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
-              w1NormToScene(w1Fl, hx, hy, hz),
-              unitScale,
-              cx,
-              cy,
-              pal.accentRgba(0.24),
-              0.95,
-              [3, 4],
-            );
-            drawSegment3D(
-              { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
-              w1NormToScene(w1Fr, hx, hy, hz),
-              unitScale,
-              cx,
-              cy,
-              pal.accentRgba(0.24),
-              0.95,
-              [3, 4],
-            );
-          }
-        } else if (m.archetype === 'cinema_stage') {
-          // Perforated SMPTE screen baffle on +Z wall
-          const scrW = hx * 0.78;
-          const scrY0 = -hy * 0.56;
-          const scrY1 = hy * 0.58;
-          const scrZ = hz * 0.99;
-          drawQuad3D(
-            [
-              { x: -scrW, y: scrY0, z: scrZ },
-              { x: scrW, y: scrY0, z: scrZ },
-              { x: scrW, y: scrY1, z: scrZ },
-              { x: -scrW, y: scrY1, z: scrZ },
-            ],
-            unitScale,
-            cx,
-            cy,
-            pal.accentRgba(ux.isLight ? 0.14 : 0.13),
-            pal.accentRgba(0.62),
-            1.25,
-          );
-          // Tiered SMPTE seating risers sloping gently toward rear wall
-          const riserCount = 4;
-          for (let r = 0; r < riserCount; r += 1) {
-            const frac = r / riserCount;
-            const rz = hz * 0.24 - frac * (hz * 1.02);
-            const ry = -hy + hy * (0.04 + frac * 0.18);
-            drawSegment3D(
-              { x: -hx * 0.84, y: ry, z: rz },
-              { x: hx * 0.84, y: ry, z: rz },
-              unitScale,
-              cx,
-              cy,
-              pal.wireRgba(0.28),
-              0.85,
-            );
-          }
-          // Side-wall surround mounting rails
-          drawSegment3D(
-            { x: -hx * 0.96, y: m.cinemaYSurround, z: -hz * 0.88 },
-            { x: -hx * 0.96, y: m.cinemaYSurround, z: hz * 0.44 },
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(0.32),
-            0.9,
-            [3, 4],
-          );
-          drawSegment3D(
-            { x: hx * 0.96, y: m.cinemaYSurround, z: -hz * 0.88 },
-            { x: hx * 0.96, y: m.cinemaYSurround, z: hz * 0.44 },
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(0.32),
-            0.9,
-            [3, 4],
-          );
-          // Twin upper ceiling speaker trusses aligned with W1 height elevation
-          if (activePreset.nodes.some((n) => n.layer === 'height')) {
-            const trussX = hx * 0.56;
-            drawSegment3D(
-              { x: -trussX, y: m.cinemaYTruss, z: -hz * 0.72 },
-              { x: -trussX, y: m.cinemaYTruss, z: hz * 0.78 },
-              unitScale,
-              cx,
-              cy,
-              pal.secondaryRgba(0.38),
-              1.05,
-              [4, 4],
-            );
-            drawSegment3D(
-              { x: trussX, y: m.cinemaYTruss, z: -hz * 0.72 },
-              { x: trussX, y: m.cinemaYTruss, z: hz * 0.78 },
-              unitScale,
-              cx,
-              cy,
-              pal.secondaryRgba(0.38),
-              1.05,
-              [4, 4],
-            );
-          }
-          // Sightlines from W1 listening position to screen flanks
-          drawSegment3D(
-            { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
-            { x: -scrW * 0.82, y: m.cinemaYScreen, z: m.cinemaZScreen },
-            unitScale,
-            cx,
-            cy,
-            pal.accentRgba(0.18),
-            0.85,
-            [3, 5],
-          );
-          drawSegment3D(
-            { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
-            { x: scrW * 0.82, y: m.cinemaYScreen, z: m.cinemaZScreen },
-            unitScale,
-            cx,
-            cy,
-            pal.accentRgba(0.18),
-            0.85,
-            [3, 5],
-          );
-        } else {
-          // Concert Halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall,
-          // Carnegie Hall, Basel Stadtcasino): raised proscenium stage + balconies + canopy
-          drawQuad3D(
-            [
-              { x: -hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
-              { x: hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
-              { x: hx * 0.96, y: m.hallYStage, z: hz * 0.98 },
-              { x: -hx * 0.96, y: m.hallYStage, z: hz * 0.98 },
-            ],
-            unitScale,
-            cx,
-            cy,
-            pal.amberRgba(ux.isLight ? 0.13 : 0.10),
-            pal.amberRgba(0.55),
-            1.15,
-          );
-          // Stage apron riser front face
-          drawQuad3D(
-            [
-              { x: -hx * 0.96, y: -hy, z: m.hallZStageFront },
-              { x: hx * 0.96, y: -hy, z: m.hallZStageFront },
-              { x: hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
-              { x: -hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
-            ],
-            unitScale,
-            cx,
-            cy,
-            pal.amberRgba(ux.isLight ? 0.09 : 0.07),
-            pal.amberRgba(0.40),
-            1.0,
-          );
-          // Lateral balcony ledges & rear gallery rail
-          drawSegment3D(
-            { x: -hx * 0.94, y: m.hallYBalcony, z: -hz * 0.88 },
-            { x: -hx * 0.94, y: m.hallYBalcony, z: m.hallZStageFront * 0.92 },
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(0.36),
-            1.0,
-          );
-          drawSegment3D(
-            { x: hx * 0.94, y: m.hallYBalcony, z: -hz * 0.88 },
-            { x: hx * 0.94, y: m.hallYBalcony, z: m.hallZStageFront * 0.92 },
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(0.36),
-            1.0,
-          );
-          drawSegment3D(
-            { x: -hx * 0.92, y: m.hallYRearGallery, z: -hz * 0.94 },
-            { x: hx * 0.92, y: m.hallYRearGallery, z: -hz * 0.94 },
-            unitScale,
-            cx,
-            cy,
-            pal.wireRgba(0.34),
-            0.95,
-            [3, 4],
-          );
-          // Acoustic canopy frame aligned with W1 height elevation
-          if (activePreset.nodes.some((n) => n.layer === 'height')) {
-            const canX = hx * 0.56;
+        // 2. Subtle perspective floor grid (proportioned to room & dynamic FDTD grid resolution)
+        const gridScaleFactor = clamp(6.0 / Math.max(2.5, gridResCm), 0.55, 1.55);
+        const gridX = Math.max(3, Math.min(8, Math.round((activeRoom.widthM / 4 + 2) * gridScaleFactor)));
+        const gridZ = Math.max(4, Math.min(10, Math.round((activeRoom.lengthM / 5 + 2) * gridScaleFactor)));
+        ctx.strokeStyle = pal.wireRgba(ux.isLight ? 0.22 : 0.16);
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        for (let i = 1; i < gridX; i += 1) {
+          const x = -hx + (i / gridX) * hx * 2;
+          const p0 = project3D(x, -hy, -hz, unitScale, cx, cy);
+          const p1 = project3D(x, -hy, hz, unitScale, cx, cy);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+        }
+        for (let i = 1; i < gridZ; i += 1) {
+          const z = -hz + (i / gridZ) * hz * 2;
+          const p0 = project3D(-hx, -hy, z, unitScale, cx, cy);
+          const p1 = project3D(hx, -hy, z, unitScale, cx, cy);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+        }
+        ctx.stroke();
+
+        // 2b. Subtle dynamic FDTD solver voxel ticks along floor perimeter & front-left height ruler
+        const tickX = Math.max(6, Math.min(14, Math.round(18 / Math.sqrt(Math.max(2.5, gridResCm)) * 1.6)));
+        const tickZ = Math.max(6, Math.min(16, Math.round(tickX * (activeRoom.lengthM / Math.max(1, activeRoom.widthM)))));
+        const tickY = Math.max(4, Math.min(10, Math.round(tickX * (activeRoom.heightM / Math.max(1, activeRoom.widthM)))));
+        const tickLenX = hx * 0.065;
+        const tickLenZ = hz * 0.055;
+        ctx.strokeStyle = pal.accentRgba(ux.isLight ? 0.34 : 0.28);
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        for (let i = 1; i < tickX; i += 1) {
+          const x = -hx + (i / tickX) * hx * 2;
+          const p0 = project3D(x, -hy, hz, unitScale, cx, cy);
+          const p1 = project3D(x, -hy, hz - tickLenZ, unitScale, cx, cy);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+        }
+        for (let i = 1; i < tickZ; i += 1) {
+          const z = -hz + (i / tickZ) * hz * 2;
+          const p0 = project3D(-hx, -hy, z, unitScale, cx, cy);
+          const p1 = project3D(-hx + tickLenX, -hy, z, unitScale, cx, cy);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+        }
+        for (let i = 1; i < tickY; i += 1) {
+          const y = -hy + (i / tickY) * hy * 2;
+          const p0 = project3D(-hx, y, hz, unitScale, cx, cy);
+          const p1 = project3D(-hx + tickLenX * 0.85, y, hz, unitScale, cx, cy);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+        }
+        ctx.stroke();
+
+        // 3. Highlighted Front Stage / Screen Wall (+Z face: corners 0, 1, 5, 4)
+        ctx.beginPath();
+        ctx.moveTo(corners[0].sx, corners[0].sy);
+        ctx.lineTo(corners[1].sx, corners[1].sy);
+        ctx.lineTo(corners[5].sx, corners[5].sy);
+        ctx.lineTo(corners[4].sx, corners[4].sy);
+        ctx.closePath();
+        ctx.fillStyle = pal.accentRgba(ux.isLight ? 0.11 : 0.09);
+        ctx.fill();
+
+        // 4. Depth-cued wireframe room edges
+        for (const [aIdx, bIdx] of ROOM_EDGES) {
+          const a = corners[aIdx];
+          const b = corners[bIdx];
+          const avgDepth = (a.depth + b.depth) * 0.5;
+          const isFrontWall =
+            (aIdx === 0 || aIdx === 1 || aIdx === 4 || aIdx === 5) &&
+            (bIdx === 0 || bIdx === 1 || bIdx === 4 || bIdx === 5);
+          const alpha = isFrontWall
+            ? 0.52 + Math.max(0, avgDepth * 0.25)
+            : 0.24 + Math.max(0, (avgDepth + 1) * 0.16);
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.strokeStyle = isFrontWall
+            ? pal.accentRgba(Math.min(0.85, alpha))
+            : pal.wireRgba(Math.min(0.65, alpha));
+          ctx.lineWidth = isFrontWall ? 1.55 : 1.05;
+          ctx.stroke();
+        }
+
+        // 5. Placement-mode architectural cues (W1B) & bit-exact W1 speaker coordinates
+        if (activePlacementMode === 'room-spec') {
+          if (m.archetype === 'control_studio') {
+            // Nearfield monitoring console + sightline-clear outboard racks + RFZ overhead cloud
+            const deskW = m.studioRx * 0.48;
+            const deskZ0 = m.listenerZ + (m.studioZFront - m.listenerZ) * 0.24;
+            const deskZ1 = m.listenerZ + (m.studioZFront - m.listenerZ) * 0.50;
+            const deskY = -m.hy + (m.listenerY + m.hy) * 0.62;
             drawQuad3D(
               [
-                { x: -canX, y: m.hallYCanopy, z: -hz * 0.68 },
-                { x: canX, y: m.hallYCanopy, z: -hz * 0.68 },
-                { x: canX, y: m.hallYCanopy, z: hz * 0.44 },
-                { x: -canX, y: m.hallYCanopy, z: hz * 0.44 },
+                { x: -deskW, y: deskY, z: deskZ0 },
+                { x: deskW, y: deskY, z: deskZ0 },
+                { x: deskW, y: deskY, z: deskZ1 },
+                { x: -deskW, y: deskY, z: deskZ1 },
               ],
               unitScale,
               cx,
               cy,
-              pal.secondaryRgba(ux.isLight ? 0.05 : 0.045),
-              pal.secondaryRgba(0.32),
+              pal.wireRgba(ux.isLight ? 0.12 : 0.10),
+              pal.wireRgba(0.38),
               0.95,
-              [4, 4],
             );
+            // Sightline-clear outboard equipment racks flanking behind monitor triangle
+            if (activeRoom.id === 'control-room') {
+              const rackY = -m.hy + (m.listenerY + m.hy) * 0.68;
+              const rackZ0 = m.listenerZ - m.hz * 0.28;
+              const rackZ1 = m.listenerZ - m.hz * 0.04;
+              for (const side of [-1, 1] as const) {
+                drawQuad3D(
+                  [
+                    { x: side * m.hx * 0.94, y: rackY, z: rackZ0 },
+                    { x: side * m.hx * 0.78, y: rackY, z: rackZ0 },
+                    { x: side * m.hx * 0.78, y: rackY, z: rackZ1 },
+                    { x: side * m.hx * 0.94, y: rackY, z: rackZ1 },
+                  ],
+                  unitScale,
+                  cx,
+                  cy,
+                  pal.amberRgba(ux.isLight ? 0.10 : 0.08),
+                  pal.amberRgba(0.36),
+                  0.85,
+                );
+              }
+            }
+            // Overhead RFZ acoustic cloud frame
+            const cloudX = m.studioRx * 0.72;
+            drawQuad3D(
+              [
+                { x: -cloudX, y: m.studioYCeil, z: m.studioZRear },
+                { x: cloudX, y: m.studioYCeil, z: m.studioZRear },
+                { x: cloudX, y: m.studioYCeil, z: m.studioZFront },
+                { x: -cloudX, y: m.studioYCeil, z: m.studioZFront },
+              ],
+              unitScale,
+              cx,
+              cy,
+              pal.secondaryRgba(ux.isLight ? 0.06 : 0.05),
+              pal.secondaryRgba(0.34),
+              0.9,
+              [3, 4],
+            );
+            // Exact ITU ±30° stereo sightlines to W1 FL/FR positions
+            const w1Fl = resolveW1Speaker(activeRoom.id, '5.1', 'L')?.normalized;
+            const w1Fr = resolveW1Speaker(activeRoom.id, '5.1', 'R')?.normalized;
+            if (w1Fl && w1Fr) {
+              drawSegment3D(
+                { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
+                w1NormToScene(w1Fl, hx, hy, hz),
+                unitScale,
+                cx,
+                cy,
+                pal.accentRgba(0.24),
+                0.95,
+                [3, 4],
+              );
+              drawSegment3D(
+                { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
+                w1NormToScene(w1Fr, hx, hy, hz),
+                unitScale,
+                cx,
+                cy,
+                pal.accentRgba(0.24),
+                0.95,
+                [3, 4],
+              );
+            }
+          } else if (m.archetype === 'cinema_stage') {
+            // Perforated SMPTE screen baffle on +Z wall
+            const scrW = hx * 0.78;
+            const scrY0 = -hy * 0.56;
+            const scrY1 = hy * 0.58;
+            const scrZ = hz * 0.99;
+            drawQuad3D(
+              [
+                { x: -scrW, y: scrY0, z: scrZ },
+                { x: scrW, y: scrY0, z: scrZ },
+                { x: scrW, y: scrY1, z: scrZ },
+                { x: -scrW, y: scrY1, z: scrZ },
+              ],
+              unitScale,
+              cx,
+              cy,
+              pal.accentRgba(ux.isLight ? 0.14 : 0.13),
+              pal.accentRgba(0.62),
+              1.25,
+            );
+            // Tiered SMPTE seating risers sloping gently toward rear wall
+            const riserCount = 4;
+            for (let r = 0; r < riserCount; r += 1) {
+              const frac = r / riserCount;
+              const rz = hz * 0.24 - frac * (hz * 1.02);
+              const ry = -hy + hy * (0.04 + frac * 0.18);
+              drawSegment3D(
+                { x: -hx * 0.84, y: ry, z: rz },
+                { x: hx * 0.84, y: ry, z: rz },
+                unitScale,
+                cx,
+                cy,
+                pal.wireRgba(0.28),
+                0.85,
+              );
+            }
+            // Side-wall surround mounting rails
+            drawSegment3D(
+              { x: -hx * 0.96, y: m.cinemaYSurround, z: -hz * 0.88 },
+              { x: -hx * 0.96, y: m.cinemaYSurround, z: hz * 0.44 },
+              unitScale,
+              cx,
+              cy,
+              pal.wireRgba(0.32),
+              0.9,
+              [3, 4],
+            );
+            drawSegment3D(
+              { x: hx * 0.96, y: m.cinemaYSurround, z: -hz * 0.88 },
+              { x: hx * 0.96, y: m.cinemaYSurround, z: hz * 0.44 },
+              unitScale,
+              cx,
+              cy,
+              pal.wireRgba(0.32),
+              0.9,
+              [3, 4],
+            );
+            // Twin upper ceiling speaker trusses aligned with W1 height elevation
+            if (activePreset.nodes.some((n) => n.layer === 'height')) {
+              const trussX = hx * 0.56;
+              drawSegment3D(
+                { x: -trussX, y: m.cinemaYTruss, z: -hz * 0.72 },
+                { x: -trussX, y: m.cinemaYTruss, z: hz * 0.78 },
+                unitScale,
+                cx,
+                cy,
+                pal.secondaryRgba(0.38),
+                1.05,
+                [4, 4],
+              );
+              drawSegment3D(
+                { x: trussX, y: m.cinemaYTruss, z: -hz * 0.72 },
+                { x: trussX, y: m.cinemaYTruss, z: hz * 0.78 },
+                unitScale,
+                cx,
+                cy,
+                pal.secondaryRgba(0.38),
+                1.05,
+                [4, 4],
+              );
+            }
+            // Sightlines from W1 listening position to screen flanks
+            drawSegment3D(
+              { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
+              { x: -scrW * 0.82, y: m.cinemaYScreen, z: m.cinemaZScreen },
+              unitScale,
+              cx,
+              cy,
+              pal.accentRgba(0.18),
+              0.85,
+              [3, 5],
+            );
+            drawSegment3D(
+              { x: m.listenerX, y: m.listenerY, z: m.listenerZ },
+              { x: scrW * 0.82, y: m.cinemaYScreen, z: m.cinemaZScreen },
+              unitScale,
+              cx,
+              cy,
+              pal.accentRgba(0.18),
+              0.85,
+              [3, 5],
+            );
+          } else {
+            // Concert Halls (Musikverein, Boston Symphony Hall, Concertgebouw, Wigmore Hall,
+            // Carnegie Hall, Basel Stadtcasino): raised proscenium stage + balconies + canopy
+            drawQuad3D(
+              [
+                { x: -hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
+                { x: hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
+                { x: hx * 0.96, y: m.hallYStage, z: hz * 0.98 },
+                { x: -hx * 0.96, y: m.hallYStage, z: hz * 0.98 },
+              ],
+              unitScale,
+              cx,
+              cy,
+              pal.amberRgba(ux.isLight ? 0.13 : 0.10),
+              pal.amberRgba(0.55),
+              1.15,
+            );
+            // Stage apron riser front face
+            drawQuad3D(
+              [
+                { x: -hx * 0.96, y: -hy, z: m.hallZStageFront },
+                { x: hx * 0.96, y: -hy, z: m.hallZStageFront },
+                { x: hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
+                { x: -hx * 0.96, y: m.hallYStage, z: m.hallZStageFront },
+              ],
+              unitScale,
+              cx,
+              cy,
+              pal.amberRgba(ux.isLight ? 0.09 : 0.07),
+              pal.amberRgba(0.40),
+              1.0,
+            );
+            // Lateral balcony ledges & rear gallery rail
+            drawSegment3D(
+              { x: -hx * 0.94, y: m.hallYBalcony, z: -hz * 0.88 },
+              { x: -hx * 0.94, y: m.hallYBalcony, z: m.hallZStageFront * 0.92 },
+              unitScale,
+              cx,
+              cy,
+              pal.wireRgba(0.36),
+              1.0,
+            );
+            drawSegment3D(
+              { x: hx * 0.94, y: m.hallYBalcony, z: -hz * 0.88 },
+              { x: hx * 0.94, y: m.hallYBalcony, z: m.hallZStageFront * 0.92 },
+              unitScale,
+              cx,
+              cy,
+              pal.wireRgba(0.36),
+              1.0,
+            );
+            drawSegment3D(
+              { x: -hx * 0.92, y: m.hallYRearGallery, z: -hz * 0.94 },
+              { x: hx * 0.92, y: m.hallYRearGallery, z: -hz * 0.94 },
+              unitScale,
+              cx,
+              cy,
+              pal.wireRgba(0.34),
+              0.95,
+              [3, 4],
+            );
+            // Acoustic canopy frame aligned with W1 height elevation
+            if (activePreset.nodes.some((n) => n.layer === 'height')) {
+              const canX = hx * 0.56;
+              drawQuad3D(
+                [
+                  { x: -canX, y: m.hallYCanopy, z: -hz * 0.68 },
+                  { x: canX, y: m.hallYCanopy, z: -hz * 0.68 },
+                  { x: canX, y: m.hallYCanopy, z: hz * 0.44 },
+                  { x: -canX, y: m.hallYCanopy, z: hz * 0.44 },
+                ],
+                unitScale,
+                cx,
+                cy,
+                pal.secondaryRgba(ux.isLight ? 0.05 : 0.045),
+                pal.secondaryRgba(0.32),
+                0.95,
+                [4, 4],
+              );
+            }
           }
-        }
 
+        }
+      }
+
+      if (activePlacementMode === 'room-spec') {
         placedSpeakers = activePreset.nodes.map((node) =>
           placeRoomSpecNode(node, activePreset.id, m),
         );
@@ -1852,7 +1860,11 @@ export function startHeroDome(
           !overlapsAny(box, placedLabels)
         ) {
           placedLabels.push(box);
-          ctx.globalAlpha = Math.min(0.94, depthAlpha);
+          ctx.globalAlpha = 0.92;
+          ctx.fillStyle = pal.pillBg;
+          ctx.beginPath();
+          ctx.roundRect(lx, ly, lw, lh, 4);
+          ctx.fill();
           ctx.fillStyle = pal.labelInk;
           ctx.textAlign = 'center';
           ctx.fillText(pt.node.label, pt.sx, pt.sy - r - 4);
@@ -1868,13 +1880,7 @@ export function startHeroDome(
     if (!activeRoom.freeField) {
       ctx.globalAlpha = 0.88;
       ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-      const gridTag = gridSpec
-        ? `Δx ${gridResCm.toFixed(2)} cm (${gridSpec.grid[0]}×${gridSpec.grid[1]}×${gridSpec.grid[2]})`
-        : `Δx ${gridResCm.toFixed(2)} cm`;
-      const dimLabel =
-        width < 410
-          ? `${activeRoom.dimsText} · Δx ${gridResCm.toFixed(1)} cm`
-          : `${activeRoom.dimsText} · ${gridTag} · RT60 ${activeRoom.rt60Sec.toFixed(2)} s`;
+      const dimLabel = activeRoom.dimsText;
       const dw = ctx.measureText(dimLabel).width + 12;
       ctx.fillStyle = pal.pillBg;
       ctx.strokeStyle = pal.wireRgba(0.45);
@@ -1891,6 +1897,9 @@ export function startHeroDome(
     ctx.globalAlpha = 1;
     ctx.restore();
   };
+
+  const mesh = createRoomMesh(drawFrame);
+  void mesh?.select(activeRoom);
 
   const resize = (): void => {
     const rect = canvas.getBoundingClientRect();
@@ -1909,7 +1918,7 @@ export function startHeroDome(
     lastT = now;
 
     if (!dragging && !reduced) {
-      targetYaw = (targetYaw + dt * 0.22) % (Math.PI * 2);
+      targetYaw += dt * 0.17;
     }
     const smooth = 1 - Math.exp(-8 * dt);
     yaw += (targetYaw - yaw) * smooth;
@@ -1951,8 +1960,8 @@ export function startHeroDome(
     const dy = e.clientY - dragY;
     dragX = e.clientX;
     dragY = e.clientY;
-    targetYaw += dx * 0.009;
-    targetPitch = Math.max(-0.85, Math.min(1.05, targetPitch + dy * 0.007));
+    targetYaw -= dx * 0.009;
+    targetPitch = Math.max(0.18, Math.min(1.05, targetPitch + dy * 0.007));
     if (reduced) {
       yaw = targetYaw;
       pitch = targetPitch;
@@ -2030,6 +2039,7 @@ export function startHeroDome(
       const next = HERO_ROOMS.find((r) => r.id === id);
       if (!next) return;
       activeRoom = next;
+      void mesh?.select(next);
       pulsePhase = 0;
       onStateChange?.(currentState());
       drawFrame();
@@ -2054,6 +2064,7 @@ export function startHeroDome(
     },
     dispose(): void {
       disposed = true;
+      mesh?.dispose();
       running = false;
       cancelAnimationFrame(raf);
       overlayObserver.disconnect();

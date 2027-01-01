@@ -88,7 +88,7 @@ interface InstallTabText {
 }
 
 interface CatalogLocalePack {
-  rooms: Record<HeroRoomId, RoomText>;
+  rooms: Partial<Record<HeroRoomId, RoomText>>;
   presets: Record<HeroPresetId, PresetText>;
   categories: Record<'all' | FormatCategoryId, string>;
   zones: Record<SpatialZone, string>;

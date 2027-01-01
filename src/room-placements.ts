@@ -1,7 +1,7 @@
 /**
  * Bit-exact W1 room-spec speaker placements and dynamic FDTD grid spacings
  * synced directly from compiled Rust `resolve_speakers` + `GridPlan::resolve`
- * across all 12 rooms (`anechoic` + 11 architectural `ShoeboxPreset`s).
+ * across all 12 original rooms (`anechoic` + 11 architectural `ShoeboxPreset`s).
  *
  * Coordinate convention (source): +x front, +y left, +z up (meters).
  * `normalized` is `[world_x / Lx, world_y / Wy, world_z / Hz]` in `[0, 1]^3`.
@@ -19,7 +19,10 @@ export type W1HeroRoomId =
   | 'boston-symphony'
   | 'carnegie'
   | 'concertgebouw'
-  | 'musikverein';
+  | 'musikverein'
+  | 'stone-church'
+  | 'chamber-hall'
+  | 'scoring-stage';
 
 export type W1RoomArchetype = 'anechoic' | 'control_studio' | 'cinema_stage' | 'concert_hall';
 
@@ -48,6 +51,28 @@ export interface W1RoomPlacementData {
   readonly listenerM: readonly [number, number, number];
   readonly gridSpacingsM: Readonly<Record<FdtdGridTier, W1GridSpacingSpec>> | null;
   readonly layouts: Readonly<Record<W1LayoutId, Readonly<Record<string, W1SpeakerPlacement>>>>;
+}
+
+// Reference cabinet positions from assets/rooms/models.json.
+// Smaller arrays reuse shared slots. These models have no W1 grid measurements.
+function referenceRoom(
+  name: string, dims: [number, number, number], listener: [number, number, number],
+  positions: Record<string, [number, number, number]>,
+): W1RoomPlacementData {
+  const slots: Record<string, W1SpeakerPlacement> = {};
+  for (const [slot, worldM] of Object.entries(positions)) {
+    const [x, y, z] = worldM.map((v, i) => v - listener[i]);
+    slots[slot] = {
+      worldM, distanceM: Math.hypot(x, y, z),
+      azDeg: Math.atan2(y, x) * 180 / Math.PI,
+      elDeg: Math.atan2(z, Math.hypot(x, y)) * 180 / Math.PI,
+      normalized: [worldM[0] / dims[0], worldM[1] / dims[1], worldM[2] / dims[2]],
+    };
+  }
+  return {
+    w1Id: name, w1Name: name, archetype: 'concert_hall', dimsM: dims, listenerM: listener,
+    gridSpacingsM: null, layouts: { '5.1': slots, '7.1.4': slots, '9.1.6': slots },
+  };
 }
 
 export const W1_ROOM_PLACEMENTS: Readonly<Record<W1HeroRoomId, W1RoomPlacementData>> = {
@@ -706,4 +731,58 @@ export const W1_ROOM_PLACEMENTS: Readonly<Record<W1HeroRoomId, W1RoomPlacementDa
       },
     },
   },
+  'scoring-stage': referenceRoom('scoring-stage', [30.0, 18.0, 12.0], [20.0, 9.0, 1.7], {
+    FL: [29.0, 14.196152, 3.86],
+    FR: [29.0, 3.803848, 3.86],
+    FC: [29.0, 9.0, 3.86],
+    LFE: [29.0, 6.12, 0.45],
+    BL: [0.9, 14.4, 3.5],
+    BR: [0.9, 3.6, 3.5],
+    SL: [20.0, 17.35, 3.5],
+    SR: [20.0, 0.65, 3.5],
+    TFL: [26.48, 14.04, 8.18],
+    TFR: [26.48, 3.96, 8.18],
+    TBL: [13.52, 14.04, 8.18],
+    TBR: [13.52, 3.96, 8.18],
+    FWL: [24.820875, 17.35, 3.68],
+    FWR: [24.820875, 0.65, 3.68],
+    TSL: [20.0, 14.04, 8.18],
+    TSR: [20.0, 3.96, 8.18],
+  }),
+  'stone-church': referenceRoom('stone-church', [30.0, 15.0, 12.0], [21.0, 7.5, 1.7], {
+    FL: [23.04, 8.885641, 2.78],
+    FR: [23.04, 6.114359, 2.78],
+    FC: [23.4, 7.5, 2.78],
+    LFE: [24.48, 5.1, 0.48],
+    BL: [7.98, 12.0, 3.26],
+    BR: [7.98, 3.0, 3.26],
+    SL: [21.0, 13.8, 3.02],
+    SR: [21.0, 1.2, 3.02],
+    TFL: [24.0, 11.7, 6.48],
+    TFR: [24.0, 3.3, 6.48],
+    TBL: [15.691272, 11.7, 6.48],
+    TBR: [15.691272, 3.3, 6.48],
+    FWL: [23.4, 13.8, 2.9],
+    FWR: [23.4, 1.2, 2.9],
+    TSL: [21.0, 11.7, 6.48],
+    TSR: [21.0, 3.3, 6.48],
+  }),
+  'chamber-hall': referenceRoom('chamber-hall', [20.0, 12.0, 9.0], [14.0, 6.0, 1.5], {
+    FL: [15.36, 6.92376, 2.31],
+    FR: [15.36, 5.07624, 2.31],
+    FC: [15.6, 6.0, 2.31],
+    LFE: [16.32, 4.08, 0.36],
+    BL: [5.32, 9.6, 2.67],
+    BR: [5.32, 2.4, 2.67],
+    SL: [14.0, 11.04, 2.49],
+    SR: [14.0, 0.96, 2.49],
+    TFL: [16.0, 9.36, 4.86],
+    TFR: [16.0, 2.64, 4.86],
+    TBL: [10.268342, 9.36, 4.86],
+    TBR: [10.268342, 2.64, 4.86],
+    FWL: [15.6, 11.04, 2.4],
+    FWR: [15.6, 0.96, 2.4],
+    TSL: [14.0, 9.36, 4.86],
+    TSR: [14.0, 2.64, 4.86],
+  }),
 };

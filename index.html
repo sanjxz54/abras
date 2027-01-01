@@ -336,7 +336,7 @@
         <button id="header-shortcuts-btn" class="icon-pill-btn" type="button" aria-label="Keyboard shortcuts" data-i18n-aria-label="nav.shortcutsAria">
           <kbd aria-hidden="true">?</kbd>
         </button>
-        <a href="#install" class="btn primary-btn btn--sm" data-i18n="nav.installBuild">Install Build</a>
+        <a href="#install" class="btn primary-btn btn--sm" data-i18n="nav.install">Install</a>
       </div>
     </div>
   </header>
@@ -351,26 +351,24 @@
             <span data-i18n="hero.eyebrow">DESKTOP SPATIAL AUDIO WORKSTATION &middot; LINUX &amp; WINDOWS</span>
           </p>
           <h1 id="hero-heading" class="hero__title">
-            <span data-i18n="hero.titleMain">Spec-Accurate 3D Rooms &amp; 64-Channel Spatial Studio &mdash;</span>
-            <span class="hero__accent" data-i18n="hero.titleAccent">Easy Mode to Mastering Pro.</span>
+            <span data-i18n="hero.titleMain">Spatial audio for</span>
+            <span class="hero__accent" data-i18n="hero.titleAccent">your headphones.</span>
           </h1>
-          <p class="hero__tagline" data-i18n="hero.tagline">
-            Calibrate headphones and studio rooms in 60 seconds with the General-Population Donor Picker, unified DIY Target &amp; Parametric Band Editor, and Final IR High-Frequency Bypass (4&ndash;20 kHz, default 9.1 kHz), or step into 14 enriched physical-standard 3D rooms (BS.1116 ControlRoom RFZ/racks, SMPTE baffle/risers &amp; 6 concert halls), 68-format upmixing with auto-discovered object decoders, offline f32/f64 + CUDA &amp; MKV-to-MKV movie pipelines, 3-stage mastering with Active 90%-Peak Transducer Protection, native RT backends, and zero-allocation VST3 &amp; CLAP plugins.
-          </p>
+          <p class="hero__tagline" data-i18n="hero.tagline">Hear your mix in 14 virtual rooms, from a small studio to a concert hall. Choose a speaker layout and listen through your headphones in ABRAS.</p>
 
           <div class="hero__actions">
-            <a id="hero-cta-tier1" href="#guides" class="btn primary-btn" data-i18n="hero.ctaTier1">Get Started &mdash; Tier 1 Easy Mode</a>
-            <a href="#screenshots" class="btn secondary-btn" data-i18n="hero.ctaExplore">Explore Screenshots &amp; Features</a>
-            <a href="#install" class="btn ghost-btn" data-i18n="hero.ctaInstall">Download Pre-Compiled Build</a>
+            <a id="hero-cta-tier1" href="#guides" class="btn primary-btn" data-i18n="hero.ctaTier1">Get started</a>
+            <a href="#screenshots" class="btn secondary-btn" data-i18n="hero.ctaExplore">See the app</a>
+            <a href="#install" class="btn ghost-btn" data-i18n="hero.ctaInstall">Installation</a>
           </div>
         </div>
 
-        <!-- Live Interactive 3D Spatial Constellation (12 App Rooms + 6 Speaker Arrays) -->
+        <!-- Live Interactive 3D Spatial Constellation (14 Blender Rooms + 6 Speaker Arrays) -->
         <aside class="constellation-stage text-plate" aria-label="Interactive 3D spatial room and speaker constellation">
           <div class="constellation-stage__bar">
             <span class="constellation-stage__title">
               <span class="live-dot" aria-hidden="true"></span>
-              <span data-i18n="dome.title">3D SPATIAL CONSTELLATION</span>
+              <span data-i18n="dome.title">Room explorer</span>
             </span>
             <button id="hero-placement-mode-btn" type="button" class="placement-mode-pill" aria-pressed="true" data-i18n="dome.modeRoomSpec">Room-Spec Placement</button>
             <span id="hero-dome-badge" class="constellation-stage__badge">BS.2051 J &middot; 12 CH</span>
@@ -469,6 +467,8 @@
     </section>
 
     <!-- ============ SHOWCASE 1: SPATIAL ENGINE, CALIBRATION EQ & OFFLINE PIPELINES ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.spatial">Spatial &amp; Rooms</summary>
     <section id="spatial" class="studio-section reveal-target" aria-labelledby="spatial-heading">
       <div class="section-head section-head--split text-plate">
         <div>
@@ -480,26 +480,13 @@
         </p>
       </div>
 
-      <div class="rack-panel room-gallery" id="room-gallery">
-        <div class="room-gallery__toolbar">
-          <div>
-            <h3 id="room-gallery-title" class="card-title" data-i18n="rooms.title">Explore 14 acoustic rooms</h3>
-            <a class="room-gallery__credits" href="%BASE_URL%rooms/credits.txt" target="_blank" rel="noopener" data-i18n="rooms.credits">About the models and textures</a>
-          </div>
-          <select class="room-select" id="room-gallery-select" aria-labelledby="room-gallery-title"></select>
-        </div>
-        <a id="room-gallery-open" href="%BASE_URL%rooms/control-room/1.webp" target="_blank" rel="noopener">
-          <img id="room-gallery-image" src="%BASE_URL%rooms/control-room/1.webp" loading="lazy" decoding="async" alt="Control Room · Overview">
-        </a>
-        <div class="room-gallery__toolbar">
-          <div class="room-gallery__views" id="room-gallery-views"></div>
-          <output id="room-gallery-metrics" for="room-gallery-select"></output>
-        </div>
-      </div>
       <div id="spatial-rooms-grid" class="card-grid card-grid--4"></div>
     </section>
+    </details>
 
     <!-- ============ GENERAL-POPULATION HEAD BENCHMARK ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.benchmark">Benchmarks</summary>
     <section id="hrtf-benchmark" class="studio-section reveal-target" aria-labelledby="hrtf-benchmark-heading">
       <div class="section-head section-head--split text-plate">
         <div>
@@ -578,8 +565,11 @@
         </article>
       </div>
     </section>
+    </details>
 
     <!-- ============ SHOWCASE 2: UNIVERSAL N->M UPMIXING & 3-STAGE MASTERING ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.mastering">Upmix &amp; Mastering</summary>
     <section id="mastering" class="studio-section reveal-target" aria-labelledby="mastering-heading">
       <div class="section-head section-head--split text-plate">
         <div>
@@ -680,8 +670,11 @@
         <div id="mastering-rack-grid" class="card-grid card-grid--4"></div>
       </div>
     </section>
+    </details>
 
     <!-- ============ SHOWCASE 3: REAL-TIME BACKENDS & DAW PLUGIN RELAY ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.backends">Backends &amp; DAW</summary>
     <section id="backends" class="studio-section reveal-target" aria-labelledby="backends-heading">
       <div class="section-head section-head--split text-plate">
         <div>
@@ -768,26 +761,20 @@
         </div>
       </div>
     </section>
+    </details>
 
     <!-- ============ SHOWCASE 4: PRE-COMPILED DESKTOP RELEASES & LICENSING ============ -->
     <section id="install" class="studio-section reveal-target" aria-labelledby="install-heading">
       <div class="section-head section-head--split text-plate">
         <div>
-          <p class="section-eyebrow" data-i18n="install.eyebrow">FEATURE SHOWCASE 04 &middot; PRE-COMPILED RELEASES &amp; LICENSING</p>
-          <h2 id="install-heading" class="section-title" data-i18n="install.title">Pre-Compiled Linux &amp; Windows Builds, CPU Tiers &amp; Honest Licensing</h2>
+          <h2 id="install-heading" class="section-title" data-i18n="nav.install">Install</h2>
         </div>
-        <p class="section-lead" data-i18n="install.lead">
-          Download pre-compiled Linux and Windows packages directly from GitHub Releases across x86-64-v2, v3, and v4 in both Fast-Math (FMA) default and No-FMA purist flavors for the Open GUI/client suite and paired local Engine Worker &mdash; zero compiling required.
-        </p>
+        <p class="section-lead" data-i18n="install.releasesCta">Public builds for Linux and Windows are coming soon. The ABRAS app repositories are currently private.</p>
       </div>
-
-      <div class="install-grid">
-        <!-- Left: Pre-Compiled Releases & Desktop Quick Start Workbench -->
+      <details class="reference">
+        <summary data-i18n="install.title">Linux and Windows setup &amp; licensing</summary>
+        <div class="install-grid">
         <div class="rack-panel install-panel">
-          <div class="install-releases-bar">
-            <a id="install-releases-link" class="btn primary-btn" href="https://github.com/sanjxz54/abras-public/releases" target="_blank" rel="noopener noreferrer" data-i18n="install.releasesCta">Download Pre-Compiled Builds (GitHub Releases)</a>
-          </div>
-
           <div class="install-tabs" id="install-os-tabs" role="group" aria-label="Select pre-compiled desktop platform or release guide"></div>
 
           <div class="install-head">
@@ -838,9 +825,12 @@
           <button id="open-license-modal-btn" class="btn secondary-btn" type="button" data-i18n="license.readFull">Read full boundary &amp; licensing summary</button>
         </aside>
       </div>
+      </details>
     </section>
 
     <!-- ============ WIP & EXPERIMENTAL LABS ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.wipLabs">WIP &amp; Labs</summary>
     <section id="wip-labs" class="studio-section reveal-target" aria-labelledby="wip-labs-heading">
       <div class="section-head section-head--split text-plate">
         <div>
@@ -854,6 +844,7 @@
 
       <div id="wip-labs-grid" class="card-grid card-grid--4"></div>
     </section>
+    </details>
 
     <button id="back-to-top" type="button" aria-label="Back to top" inert>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

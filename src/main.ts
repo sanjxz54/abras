@@ -57,7 +57,7 @@ function init(): void {
   safely('tilt', setupCardTilt);
   safely('ripple', setupRipple);
 
-  // 3. Interactive Hero 3D Spatial Constellation (12 app rooms + 6 speaker arrays)
+  // 3. Interactive Hero 3D Spatial Constellation (14 Blender rooms + 6 speaker arrays)
   const heroCanvas = document.getElementById('hero-constellation-canvas');
   if (heroCanvas instanceof HTMLCanvasElement) {
     safely('hero-dome', () => {

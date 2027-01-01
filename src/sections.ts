@@ -67,7 +67,6 @@ import {
   type StudioCardItem,
 } from './data';
 
-import { setupRoomGallery } from './room-gallery';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const copyTimers = new WeakMap<HTMLButtonElement, number>();
@@ -143,7 +142,7 @@ function createSvgEl<K extends keyof SVGElementTagNameMap>(
 }
 
 /* ---------------------------------------------------------------------------
-   Hero 3D Spatial Constellation: 12 App Rooms + 6 Speaker Array Presets
+   Hero 3D Spatial Constellation: 14 Blender Rooms + 6 Speaker Array Presets
 --------------------------------------------------------------------------- */
 
 function syncPlacementModeButton(state: HeroSceneState): void {
@@ -185,8 +184,8 @@ export function updateHeroSceneReadout(state: HeroSceneState): void {
       const vol = `${state.room.volumeM3.toLocaleString('en-US')} m³`;
       const gridRes = state.gridDims
         ? `Δx ${state.gridResCm.toFixed(2)} cm (${state.gridDims[0]}×${state.gridDims[1]}×${state.gridDims[2]})`
-        : `Δx ${state.gridResCm.toFixed(2)} cm`;
-      telemetryEl.textContent = `${roomText.name} · ${state.room.dimsText} · ${vol} · RT60 ${rt60} · ${gridRes} · ${modeLabel} · ${presetText.buttonLabel}`;
+        : '';
+      telemetryEl.textContent = `${roomText.name} · ${state.room.dimsText} · ${vol} · RT60 ${rt60}${gridRes ? ' · ' + gridRes : ''} · ${modeLabel} · ${presetText.buttonLabel}`;
     }
   }
   if (nameEl) nameEl.textContent = `${roomText.name} — ${presetText.fullName}`;
@@ -216,7 +215,7 @@ export function setupHeroSceneControls(controller: HeroDomeController): void {
         const rt = `${room.rt60Sec.toFixed(2)}s`;
         opt.textContent = room.freeField
           ? `${text.name} (${t('dome.freeField')} · ${rt})`
-          : `${text.name} (${room.dimsText} · ${rt})`;
+          : `${text.name} · ${rt}`;
         if (room.group === 'studio') studioGroup.append(opt);
         else hallGroup.append(opt);
       }
@@ -1540,7 +1539,6 @@ function setupHrtfBenchmark(): void {
 }
 
 export function setupSections(): void {
-  setupRoomGallery();
   setupInteractiveGuides();
   setupScreenshotsShowcase();
   setupLocalizedCardGrid('spatial-rooms-grid', 'spatial', SPATIAL_ROOM_CARDS);

@@ -525,6 +525,7 @@ export function setupChrome(hooks: ChromeHooks = {}): void {
       const searchInput = document.getElementById('matrix-search');
       if (searchInput instanceof HTMLInputElement) {
         e.preventDefault();
+        searchInput.closest('details')?.setAttribute('open', '');
         searchInput.scrollIntoView({ block: 'center' });
         searchInput.focus();
       }
