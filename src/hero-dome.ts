@@ -909,8 +909,6 @@ export interface HeroSceneState {
 }
 
 export interface HeroDomeController {
-  orbit(dx: number, dy: number): void;
-  setAutoRotate(enabled: boolean): void;
   setPreset(id: HeroPresetId): void;
   setRoom(id: HeroRoomId): void;
   setPlacementMode(mode: HeroPlacementMode): void;
@@ -932,18 +930,13 @@ const ROOM_EDGES: readonly [number, number][] = [
 export function startHeroDome(
   canvas: HTMLCanvasElement,
   onStateChange?: (state: HeroSceneState) => void,
-  initial: { room?: HeroRoomId; labels?: boolean } = {},
 ): HeroDomeController {
-  const labels = initial.labels ?? true;
-  const firstRoom = HERO_ROOMS.find(r => r.id === (initial.room ?? 'control-room')) ?? HERO_ROOMS[1];
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     const fallbackPreset = HERO_PRESETS.find((p) => p.id === '7.1.4') ?? HERO_PRESETS[0];
-    const fallbackRoom = firstRoom;
+    const fallbackRoom = HERO_ROOMS.find((r) => r.id === 'control-room') ?? HERO_ROOMS[1];
     const fallbackGrid = getRoomGridSpec(fallbackRoom, 'standard');
     return {
-      orbit: () => {},
-      setAutoRotate: () => {},
       setPreset: () => {},
       setRoom: () => {},
       setPlacementMode: () => {},
@@ -965,7 +958,8 @@ export function startHeroDome(
   let reduced = reducedMql.matches;
   let activePreset: HeroPresetSpec =
     HERO_PRESETS.find((p) => p.id === '7.1.4') ?? HERO_PRESETS[0];
-  let activeRoom = firstRoom;
+  let activeRoom: HeroRoomSpec =
+    HERO_ROOMS.find((r) => r.id === 'control-room') ?? HERO_ROOMS[1];
   let activePlacementMode: HeroPlacementMode = 'room-spec';
   let activeGridTier: FdtdGridTier = 'standard';
 
@@ -1155,9 +1149,6 @@ export function startHeroDome(
   const drawFrame = (): void => {
     const ux = getUxSnapshot();
     const pal = getDomePalette(ux.tone, ux.isLight);
-    if (!labels) {
-      pal.layers = { bed: '#70ffd4', height: '#fff2d6', lfe: '#ffac62', bottom: '#ffac62', hoa: '#70ffd4' };
-    }
     const gridResCm = computeDynamicGridResCm(activeRoom, activeGridTier);
 
     ctx.save();
@@ -1165,21 +1156,19 @@ export function startHeroDome(
     ctx.clearRect(0, 0, width, height);
 
     const cx = width * 0.5;
-    const cy = height * (labels ? 0.435 : 0.41 + 0.10 * (pitch - 0.52));
-    const unitScale = labels
-      ? Math.min(width / (activeRoom.freeField ? 3.45 : 3.25), height / (activeRoom.freeField ? 2.85 : 3.2))
-      : Math.min(width / 3.6, height / (2.9 + Math.max(0, pitch - 0.52)));
+    const cy = height * 0.435;
+    const unitScale = activeRoom.freeField
+      ? Math.min(width / 3.45, height / 2.85)
+      : Math.min(width / 3.25, height / 3.2);
     const placedLabels: LabelBox[] = [];
 
-    if (labels) {
-      // Subtle acoustic core glow
-      const bgGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, unitScale * 1.55);
-      bgGlow.addColorStop(0, pal.accentRgba(ux.isLight ? 0.08 : 0.11));
-      bgGlow.addColorStop(0.6, pal.secondaryRgba(ux.isLight ? 0.03 : 0.035));
-      bgGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = bgGlow;
-      ctx.fillRect(0, 0, width, height);
-    }
+    // Subtle acoustic core glow
+    const bgGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, unitScale * 1.55);
+    bgGlow.addColorStop(0, pal.accentRgba(ux.isLight ? 0.08 : 0.11));
+    bgGlow.addColorStop(0.6, pal.secondaryRgba(ux.isLight ? 0.03 : 0.035));
+    bgGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, width, height);
 
     let listenerX = 0;
     let listenerY = 0;
@@ -1705,7 +1694,7 @@ export function startHeroDome(
     }
 
     // Transition wavefront ring on room, preset, or placement-mode switch
-    if (labels && pulsePhase < 1) {
+    if (pulsePhase < 1) {
       const waveR = unitScale * (0.22 + pulsePhase * 0.98);
       const alpha = (1 - pulsePhase) * 0.44;
       ctx.beginPath();
@@ -1717,6 +1706,7 @@ export function startHeroDome(
 
     // Front 0 deg sightline & badge
     const listener = project3D(listenerX, listenerY, listenerZ, unitScale, cx, cy);
+    const frontPt = project3D(frontAnchor.x, frontAnchor.y, frontAnchor.z, unitScale, cx, cy);
     const noseTarget = project3D(
       listenerX,
       listenerY,
@@ -1725,34 +1715,32 @@ export function startHeroDome(
       cx,
       cy,
     );
-    if (labels) {
-      const frontPt = project3D(frontAnchor.x, frontAnchor.y, frontAnchor.z, unitScale, cx, cy);
-      ctx.beginPath();
-      ctx.moveTo(listener.sx, listener.sy);
-      ctx.lineTo(noseTarget.sx, noseTarget.sy);
-      ctx.strokeStyle = pal.accentRgba(0.32);
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
 
-      ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-      const labelText = t('dome.frontLabel');
-      const textW = ctx.measureText(labelText).width;
-      const pillW = textW + 12;
-      const pillH = 16;
-      const pillX = Math.max(8, Math.min(width - pillW - 8, frontPt.sx - pillW * 0.5));
-      const pillY = Math.max(8, Math.min(height - pillH - 26, frontPt.sy - 20));
-      ctx.fillStyle = pal.pillBg;
-      ctx.strokeStyle = pal.accentRgba(0.5);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(pillX, pillY, pillW, pillH, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = pal.pillText;
-      ctx.textAlign = 'center';
-      ctx.fillText(labelText, pillX + pillW * 0.5, pillY + 11.5);
-      placedLabels.push({ x0: pillX - 3, y0: pillY - 3, x1: pillX + pillW + 3, y1: pillY + pillH + 3 });
-    }
+    ctx.beginPath();
+    ctx.moveTo(listener.sx, listener.sy);
+    ctx.lineTo(noseTarget.sx, noseTarget.sy);
+    ctx.strokeStyle = pal.accentRgba(0.32);
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const labelText = t('dome.frontLabel');
+    const textW = ctx.measureText(labelText).width;
+    const pillW = textW + 12;
+    const pillH = 16;
+    const pillX = Math.max(8, Math.min(width - pillW - 8, frontPt.sx - pillW * 0.5));
+    const pillY = Math.max(8, Math.min(height - pillH - 26, frontPt.sy - 20));
+    ctx.fillStyle = pal.pillBg;
+    ctx.strokeStyle = pal.accentRgba(0.5);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(pillX, pillY, pillW, pillH, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pal.pillText;
+    ctx.textAlign = 'center';
+    ctx.fillText(labelText, pillX + pillW * 0.5, pillY + 11.5);
+    placedLabels.push({ x0: pillX - 3, y0: pillY - 3, x1: pillX + pillW + 3, y1: pillY + pillH + 3 });
 
     // Project and depth-sort speaker nodes scaled cleanly inside room/dome
     const projected: ProjectedPoint[] = placedSpeakers.map(({ node, pos, anchor }) => {
@@ -1807,9 +1795,7 @@ export function startHeroDome(
       }
 
       const color = pal.layers[pt.node.layer];
-      const depthAlpha = labels
-        ? Math.max(0.32, Math.min(1, 0.58 + pt.depth * 0.42))
-        : clamp(0.94 + pt.depth * 0.12, 0.7, 1);
+      const depthAlpha = Math.max(0.32, Math.min(1, 0.58 + pt.depth * 0.42));
 
       if (!isDense) {
         // Subtle acoustic ray from listener to speaker
@@ -1859,7 +1845,7 @@ export function startHeroDome(
       }
 
       // Collision-free speaker labels for discrete front/visible speakers
-      if (labels && !isDense && pt.depth > -0.22) {
+      if (!isDense && pt.depth > -0.22) {
         ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
         const lw = ctx.measureText(pt.node.label).width + 10;
         const lh = 14;
@@ -1890,8 +1876,8 @@ export function startHeroDome(
       drawListenerHead();
     }
 
-    // The full guide also shows room dimensions.
-    if (labels && !activeRoom.freeField) {
+    // Subtle bottom-left room scale & exact W1 dynamic FDTD grid resolution tag inside canvas
+    if (!activeRoom.freeField) {
       ctx.globalAlpha = 0.88;
       ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
       const dimLabel = activeRoom.dimsText;
@@ -1928,16 +1914,11 @@ export function startHeroDome(
 
   const tick = (now: number): void => {
     if (!running || disposed) return;
-    // A slowly rotating preview need not draw at the monitor's full refresh rate.
-    if (!labels && !dragging && lastT && now - lastT < 32) {
-      raf = requestAnimationFrame(tick);
-      return;
-    }
     const dt = lastT > 0 ? Math.min(0.05, Math.max(0.001, (now - lastT) / 1000)) : 1 / 60;
     lastT = now;
 
     if (!dragging && !reduced) {
-      targetYaw += dt * (labels ? 0.17 : 0.105);
+      targetYaw += dt * 0.17;
     }
     const smooth = 1 - Math.exp(-8 * dt);
     yaw += (targetYaw - yaw) * smooth;
@@ -1979,10 +1960,6 @@ export function startHeroDome(
     const dy = e.clientY - dragY;
     dragX = e.clientX;
     dragY = e.clientY;
-    orbit(dx, dy);
-  };
-
-  function orbit(dx: number, dy: number) {
     targetYaw -= dx * 0.009;
     targetPitch = Math.max(0.18, Math.min(1.05, targetPitch + dy * 0.007));
     if (reduced) {
@@ -1990,7 +1967,7 @@ export function startHeroDome(
       pitch = targetPitch;
       drawFrame();
     }
-  }
+  };
 
   const onPointerUp = (e: PointerEvent): void => {
     if (!dragging) return;
@@ -2050,38 +2027,32 @@ export function startHeroDome(
   syncLoop();
 
   return {
-    orbit,
-    setAutoRotate(enabled: boolean): void {
-      reduced = !enabled;
-      syncLoop();
-    },
     setPreset(id: HeroPresetId): void {
       const next = HERO_PRESETS.find((p) => p.id === id);
       if (!next) return;
       activePreset = next;
-      pulsePhase = reduced ? 1 : 0;
+      pulsePhase = 0;
       onStateChange?.(currentState());
       drawFrame();
     },
     setRoom(id: HeroRoomId): void {
       const next = HERO_ROOMS.find((r) => r.id === id);
       if (!next) return;
-      if (next === activeRoom) return;
       activeRoom = next;
       void mesh?.select(next);
-      pulsePhase = reduced ? 1 : 0;
+      pulsePhase = 0;
       onStateChange?.(currentState());
       drawFrame();
     },
     setPlacementMode(mode: HeroPlacementMode): void {
       activePlacementMode = mode;
-      pulsePhase = reduced ? 1 : 0;
+      pulsePhase = 0;
       onStateChange?.(currentState());
       drawFrame();
     },
     setGridTier(tier: FdtdGridTier): void {
       activeGridTier = tier;
-      pulsePhase = reduced ? 1 : 0;
+      pulsePhase = 0;
       onStateChange?.(currentState());
       drawFrame();
     },

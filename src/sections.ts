@@ -353,7 +353,9 @@ function renderGuidePanel(tier: (typeof GUIDE_TIERS)[number]): DocumentFragment 
   jumpLink.href = tier.jumpHref;
   sideFoot.append(audience, jumpLink);
 
-  right.append(metricsGrid, checkCard, codeStrip, sideFoot);
+  const commands = createEl('details', 'reference');
+  commands.append(createEl('summary', undefined, t('guides.commands')), codeStrip);
+  right.append(metricsGrid, checkCard, commands, sideFoot);
   layout.append(left, right);
   frag.append(layout);
   return frag;
@@ -955,7 +957,7 @@ function setupScreenshotsShowcase(): void {
     meta.append(createEl('span', 'card-slot card-slot--teal', activeItem.badge));
     bar.append(chrome, meta);
 
-    const zoomLabel = tOpt(['screens.zoomHint', 'screens.zoom'], 'Click to inspect full size');
+    const zoomLabel = t('screenshots.zoomBtn');
     const zoomBtn = createEl('button', 'screenshot-zoom-trigger');
     zoomBtn.type = 'button';
     zoomBtn.setAttribute('aria-label', `${activeItem.title} — ${zoomLabel}`);

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="oled" data-resolved-theme="oled" data-tone="muted" data-glow="subtle">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#0a0e10">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#020306">
+  <meta name="color-scheme" content="dark light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -55,126 +55,923 @@
     })();
   </script>
 
-  <title>ABRAS — Surround sound on stereo headphones</title>
-  <meta name="description" content="Explore 14 virtual rooms for movies, games and music. ABRAS brings spatial audio to stereo headphones on Windows and Linux.">
+  <title>ABRAS — Spatial audio for headphones</title>
+  <meta name="description" content="ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="application-name" content="ABRAS">
   <link rel="canonical" href="https://sanjxz54.github.io/abras/">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ABRAS">
-  <meta property="og:title" content="ABRAS — Surround sound on stereo headphones">
-  <meta property="og:description" content="Spin a cinema, studio or concert hall. See how ABRAS places virtual speakers around you. Coming to Windows and Linux.">
+  <meta property="og:title" content="ABRAS — Spatial audio for headphones">
+  <meta property="og:description" content="ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.">
   <meta property="og:url" content="https://sanjxz54.github.io/abras/">
   <meta property="og:image" content="https://sanjxz54.github.io/abras/preview.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ABRAS interactive 3D room and virtual speaker layout">
+  <meta property="og:image:alt" content="ABRAS spatial audio for headphones, coming soon to Windows and Linux">
+  <meta property="og:locale" content="en_US">
+
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ABRAS — Spatial audio for headphones">
+  <meta name="twitter:description" content="ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.">
+  <meta name="twitter:image" content="https://sanjxz54.github.io/abras/preview.png">
+  <meta name="twitter:image:alt" content="ABRAS spatial audio for headphones, coming soon to Windows and Linux">
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <script type="module" src="/src/landing.ts"></script>
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sanjxz54.github.io/abras/#website",
+        "url": "https://sanjxz54.github.io/abras/",
+        "name": "ABRAS",
+        "description": "ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://sanjxz54.github.io/abras/#software",
+        "name": "ABRAS",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, Windows",
+        "description": "ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.",
+        "license": "https://polyformproject.org/licenses/noncommercial/1.0.0"
+      }
+    ]
+  }
+  </script>
+
+  <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
-    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
-    <symbol id="film" viewBox="0 0 24 24"><path d="m3 10-1-4 18-4 1 4-18 4h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm3-5 4 3m2-4 4 3"/></symbol>
-    <symbol id="pad" viewBox="0 0 24 24"><path d="M5 6q-2 .5-3 7l-.5 4q.1 4 3.5 2l3-3h8l3 3q3.4 2 3.5-2l-.5-4q-1-6.5-3-7Q16 5 14 6h-4Q8 5 5 6Z"/><path d="M5 11h5m-2.5-2.5v5M15 12h.2M18 10h.2"/></symbol>
-    <symbol id="note" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
-    <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 17c-4-.6-7-2.4-7-5 0-3 5-5 11-5s11 2 11 5c0 2.4-2.5 4.2-6 5m-4 0 3-3m-3 3 3 3"/><circle cx="12" cy="12" r="1"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
-    <symbol id="resume" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></symbol>
-    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
-  </svg>
+  <a href="#main-content" class="skip-link" data-i18n="skip.content">Skip to content</a>
 
-  <header>
-    <a class="brand" href="./" aria-label="ABRAS">
-      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 16v4m6-10v16M14 4v28m6-21v14m6-23v32m6-24v16m6-10v4"/></svg>
-      ABRAS
-    </a>
-    <nav>
-      <a class="guide" href="guide.html#guides"><span data-copy="guide">Technical guide</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-      <label class="locale">
-        <svg aria-hidden="true"><use href="#globe"/></svg>
-        <span id="lang-btn-code">EN</span><svg aria-hidden="true"><use href="#down"/></svg>
-        <select id="language" aria-label="Language" data-i18n-aria-label="nav.langAria"></select>
-      </label>
-    </nav>
+  <noscript>
+    <div class="noscript-banner">
+      <h1>ABRAS — Spatial audio for headphones</h1>
+      <p>Explore 14 virtual rooms for movies, games and music. Enable JavaScript for the room viewer and setup guides.</p>
+    </div>
+  </noscript>
+
+  <!-- Positive stacking ambient backdrop layers: aura (z:0) -> constellations (z:1) -> fluid smoke (z:2) -->
+  <div id="studio-grid-overlay" aria-hidden="true"></div>
+  <canvas id="acoustic-constellation" aria-hidden="true"></canvas>
+  <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+
+  <!-- Responsive flyout navigation button & drawer (visible <= 900px) -->
+  <button id="menu-btn" type="button" aria-label="Open navigation menu" data-i18n-aria-label="nav.menuOpen" aria-expanded="false" aria-controls="flyout-menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <nav id="flyout-menu" aria-label="Mobile navigation and settings" inert>
+    <div class="flyout-content">
+      <p class="flyout-label" data-i18n="flyout.sections">Sections</p>
+      <a href="#guides" data-i18n="flyout.s1">01 · Guides</a>
+      <a href="#screenshots" data-i18n="flyout.sScreens">02 · Screenshots</a>
+      <a href="#spatial" data-i18n="flyout.s2">03 · Spatial &amp; Rooms</a>
+      <a href="#hrtf-benchmark" data-i18n="flyout.sBench">04 · Benchmarks</a>
+      <a href="#mastering" data-i18n="flyout.s3">05 · Upmix &amp; Mastering</a>
+      <a href="#backends" data-i18n="flyout.s4">06 · Audio &amp; DAW</a>
+      <a href="#install" data-i18n="flyout.s5">07 · Releases</a>
+      <a href="#wip-labs" data-i18n="flyout.sWip">08 · Labs</a>
+
+      <p class="flyout-label" data-i18n="flyout.prefs">Studio Preferences</p>
+      <button id="flyout-ux-btn" type="button" data-i18n="flyout.openUx">Studio UX &amp; Themes</button>
+      <button id="shortcuts-toggle" type="button" aria-pressed="true" data-i18n="flyout.shortcutsToggle">Keyboard shortcuts</button>
+      <button id="install-pwa" type="button" hidden data-i18n="flyout.installPwa">Install ABRAS Docs</button>
+
+      <p class="flyout-label" data-i18n="flyout.language">Language</p>
+      <div class="flyout-lang-grid" role="group" aria-label="Select language">
+        <button type="button" class="flyout-lang-pill" data-set-locale="en" aria-pressed="true">EN</button>
+        <button type="button" class="flyout-lang-pill" data-set-locale="ru" aria-pressed="false">RU</button>
+        <button type="button" class="flyout-lang-pill" data-set-locale="de" aria-pressed="false">DE</button>
+        <button type="button" class="flyout-lang-pill" data-set-locale="es" aria-pressed="false">ES</button>
+        <button type="button" class="flyout-lang-pill" data-set-locale="ja" aria-pressed="false">JA</button>
+        <button type="button" class="flyout-lang-pill" data-set-locale="zh" aria-pressed="false">ZH</button>
+      </div>
+
+      <p class="flyout-label" data-i18n="flyout.quickRef">Quick Reference</p>
+      <button id="flyout-shortcuts-btn" type="button">
+        <span data-i18n="flyout.shortcutMap">Shortcut map</span>
+        <kbd class="flyout-kbd" aria-hidden="true">?</kbd>
+      </button>
+      <button id="flyout-license-btn" type="button" data-i18n="flyout.licenseBtn">Licensing &amp; Public Boundary</button>
+    </div>
+  </nav>
+
+  <!-- Sticky desktop studio header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#top" class="site-header__brand" aria-label="ABRAS Home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="var(--brand-mark-bg)" stroke="var(--line-strong)" stroke-width="2"></rect>
+          <circle cx="32" cy="32" r="20" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.82"></circle>
+          <circle cx="32" cy="32" r="11" stroke="var(--mint)" stroke-width="1.8" stroke-opacity="0.82"></circle>
+          <circle cx="32" cy="12" r="3" fill="var(--accent)"></circle>
+          <circle cx="49" cy="22" r="2.6" fill="var(--mint)"></circle>
+          <circle cx="15" cy="22" r="2.6" fill="var(--mint)"></circle>
+          <circle cx="48" cy="44" r="2.6" fill="var(--amber)"></circle>
+          <circle cx="16" cy="44" r="2.6" fill="var(--amber)"></circle>
+          <path d="M26 40L32 23L38 40M28.2 35H35.8" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="wordmark">ABRAS<span class="wordmark__dot">.</span></span>
+        <span class="brand-pill" data-i18n="nav.brandPill">LINUX &amp; WINDOWS</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#guides" data-i18n="nav.guides">Guides</a>
+        <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
+        <a href="#spatial" data-i18n="nav.spatial">Spatial &amp; Rooms</a>
+        <a href="#hrtf-benchmark" data-i18n="nav.benchmark">Benchmarks</a>
+        <a href="#mastering" data-i18n="nav.mastering">Upmix &amp; Mastering</a>
+        <a href="#backends" data-i18n="nav.backends">Audio &amp; DAW</a>
+        <a href="#wip-labs" data-i18n="nav.wipLabs">Labs</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Compact i18n language selector -->
+        <div class="popover-anchor">
+          <button id="lang-btn" class="header-pill-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Select language" data-i18n-aria-label="nav.langAria">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              <path d="M12 3a13 13 0 0 1 0 18a13 13 0 0 1 0-18Z"></path>
+            </svg>
+            <span id="lang-btn-code">EN</span>
+          </button>
+
+          <div id="lang-menu" class="header-popover lang-popover" role="menu" aria-label="Select language" hidden>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-set-locale="en">
+              <span class="lang-option__code">EN</span><span>English</span>
+            </button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-set-locale="ru">
+              <span class="lang-option__code">RU</span><span>Русский</span>
+            </button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-set-locale="de">
+              <span class="lang-option__code">DE</span><span>Deutsch</span>
+            </button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-set-locale="es">
+              <span class="lang-option__code">ES</span><span>Español</span>
+            </button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-set-locale="ja">
+              <span class="lang-option__code">JA</span><span>日本語</span>
+            </button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-set-locale="zh">
+              <span class="lang-option__code">ZH</span><span>简体中文</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio UX & Theme Settings button + popover -->
+        <div class="popover-anchor">
+          <button id="ux-settings-btn" class="header-pill-btn header-pill-btn--accent" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ux-popover">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <circle cx="9" cy="6" r="2.2" fill="currentColor"></circle>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <circle cx="15" cy="12" r="2.2" fill="currentColor"></circle>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+              <circle cx="10" cy="18" r="2.2" fill="currentColor"></circle>
+            </svg>
+            <span class="ux-btn-text" data-i18n="nav.ux">Appearance</span>
+          </button>
+
+          <div id="ux-popover" class="header-popover ux-popover" role="dialog" aria-labelledby="ux-popover-title" hidden>
+            <div class="ux-popover__head">
+              <h2 id="ux-popover-title" data-i18n="ux.title">Studio UX &amp; Appearance</h2>
+              <button id="ux-popover-close" class="ux-close-btn" type="button" aria-label="Close Studio UX settings" data-i18n-aria-label="ux.closeAria">&times;</button>
+            </div>
+
+            <div class="ux-group">
+              <span class="ux-group__label" data-i18n="ux.themeLabel">Theme Palette (ABRAS App)</span>
+              <div class="ux-seg-grid ux-seg-grid--5" role="group" aria-label="Theme palette">
+                <button type="button" class="ux-seg-btn" data-ux-theme="oled" aria-pressed="true" data-i18n="ux.theme.oled">OLED</button>
+                <button type="button" class="ux-seg-btn" data-ux-theme="dark" aria-pressed="false" data-i18n="ux.theme.dark">Dark</button>
+                <button type="button" class="ux-seg-btn" data-ux-theme="system" aria-pressed="false" data-i18n="ux.theme.system">System</button>
+                <button type="button" class="ux-seg-btn" data-ux-theme="warm-light" aria-pressed="false" data-i18n="ux.theme.warmLight">Warm light</button>
+                <button type="button" class="ux-seg-btn" data-ux-theme="light" aria-pressed="false" data-i18n="ux.theme.light">Light</button>
+              </div>
+            </div>
+
+            <div class="ux-group">
+              <span class="ux-group__label" data-i18n="ux.toneLabel">Color Tone</span>
+              <div class="ux-seg-grid ux-seg-grid--3" role="group" aria-label="Color tone">
+                <button type="button" class="ux-seg-btn" data-ux-tone="muted" aria-pressed="true" data-i18n="ux.tone.muted">Muted</button>
+                <button type="button" class="ux-seg-btn" data-ux-tone="balanced" aria-pressed="false" data-i18n="ux.tone.balanced">Balanced</button>
+                <button type="button" class="ux-seg-btn" data-ux-tone="vivid" aria-pressed="false" data-i18n="ux.tone.vivid">Vivid</button>
+              </div>
+            </div>
+
+            <div class="ux-group">
+              <span class="ux-group__label" data-i18n="ux.glowLabel">Ambient Glow</span>
+              <div class="ux-seg-grid ux-seg-grid--3" role="group" aria-label="Ambient glow">
+                <button type="button" class="ux-seg-btn" data-ux-glow="off" aria-pressed="false" data-i18n="ux.glow.off">Off</button>
+                <button type="button" class="ux-seg-btn" data-ux-glow="subtle" aria-pressed="true" data-i18n="ux.glow.subtle">Subtle</button>
+                <button type="button" class="ux-seg-btn" data-ux-glow="vivid" aria-pressed="false" data-i18n="ux.glow.vivid">Vivid</button>
+              </div>
+            </div>
+
+            <div class="ux-group ux-group--row">
+              <span class="ux-group__label" data-i18n="ux.heroGradientLabel">Hero Gradient</span>
+              <button id="ux-hero-gradient-toggle" class="ux-switch" type="button" aria-pressed="false" aria-label="Toggle Hero Gradient"></button>
+            </div>
+
+            <div class="ux-group">
+              <div class="ux-group__head">
+                <span class="ux-group__label" data-i18n="ux.smokeLabel">Fluid Smoke</span>
+                <button id="ux-smoke-toggle" class="ux-switch" type="button" aria-pressed="true" aria-label="Toggle Fluid Smoke"></button>
+              </div>
+              <div class="ux-slider-row">
+                <label for="ux-smoke-range" data-i18n="ux.smokeIntensity">Smoke Intensity</label>
+                <output id="ux-smoke-out" class="ux-output">50%</output>
+              </div>
+              <input id="ux-smoke-range" class="ux-range" type="range" min="15" max="100" value="50">
+            </div>
+
+            <div class="ux-group">
+              <div class="ux-group__head">
+                <span class="ux-group__label" data-i18n="ux.constellationLabel">Constellations</span>
+                <button id="ux-constellation-toggle" class="ux-switch" type="button" aria-pressed="true" aria-label="Toggle Constellations"></button>
+              </div>
+              <div class="ux-slider-row">
+                <label for="ux-constellation-range" data-i18n="ux.constellationBrightness">Constellation Brightness</label>
+                <output id="ux-constellation-out" class="ux-output">72%</output>
+              </div>
+              <input id="ux-constellation-range" class="ux-range" type="range" min="15" max="100" value="72">
+            </div>
+
+            <div class="ux-group">
+              <div class="ux-slider-row">
+                <label for="ux-plate-range" data-i18n="ux.plateLabel">Text Block Backdrop</label>
+                <output id="ux-plate-out" class="ux-output">80%</output>
+              </div>
+              <input id="ux-plate-range" class="ux-range" type="range" min="50" max="95" value="80">
+            </div>
+
+            <div class="ux-group ux-group--row">
+              <span class="ux-group__label" data-i18n="ux.motionLabel">Card Tilt &amp; Motion</span>
+              <button id="ux-motion-toggle" class="ux-switch" type="button" aria-pressed="true" aria-label="Toggle Card Tilt and Motion"></button>
+            </div>
+
+            <div class="ux-popover__foot">
+              <button id="ux-reset-btn" class="btn secondary-btn btn--sm ux-reset-btn" type="button" data-i18n="ux.reset">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="header-shortcuts-btn" class="icon-pill-btn" type="button" aria-label="Keyboard shortcuts" data-i18n-aria-label="nav.shortcutsAria">
+          <kbd aria-hidden="true">?</kbd>
+        </button>
+        <a href="#install" class="btn primary-btn btn--sm" data-i18n="nav.install">Releases</a>
+      </div>
+    </div>
   </header>
 
-  <noscript>Enable JavaScript to rotate the rooms, or <a href="screenshots/app-sound-donor-room.webp">view the desktop app</a>.</noscript>
-  <main>
-    <div class="intro">
-      <p class="eyebrow"><svg aria-hidden="true"><use href="#headphones"/></svg><span data-copy="eyebrow">Spatial audio for PC</span></p>
-      <h1><span data-copy="headline">Surround sound.</span> <em data-copy="accent">Any headphones.</em></h1>
-      <div class="scenes" role="group" aria-label="Presets" data-label="presets">
-        <button type="button" data-scene="movies" aria-pressed="true"><svg aria-hidden="true"><use href="#film"/></svg><span data-copy="movies">Movies</span></button>
-        <button type="button" data-scene="games" aria-pressed="false"><svg aria-hidden="true"><use href="#pad"/></svg><span data-copy="games">Games</span></button>
-        <button type="button" data-scene="music" aria-pressed="false"><svg aria-hidden="true"><use href="#note"/></svg><span data-copy="music">Music</span></button>
-      </div>
-      <p class="summary" aria-live="polite">ABRAS simulates a 7.1.4 cinema with dialogue up front and effects overhead.</p>
-    </div>
+  <main id="main-content">
+    <!-- ============ DESKTOP WORKSTATION HERO ============ -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero__grid">
+        <div class="hero__copy text-plate">
+          <p class="hero__eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">WINDOWS &amp; LINUX · COMING SOON</span>
+          </p>
+          <h1 id="hero-heading" class="hero__title">
+            <span data-i18n="hero.titleMain">Spatial audio for</span>
+            <span class="hero__accent" data-i18n="hero.titleAccent">your headphones.</span>
+          </h1>
+          <p class="hero__tagline" data-i18n="hero.tagline">ABRAS places virtual speakers around you for movies, games and music. Explore 14 rooms, from a studio to a concert hall.</p>
 
-    <section class="viewer" aria-label="3D rooms" data-label="room">
-      <div class="stage">
-        <div class="orbit" aria-hidden="true"></div>
-        <canvas id="hero-constellation-canvas" width="700" height="540" role="img" aria-label="3D cinema"></canvas>
-        <div class="stage-tools">
-          <span class="drag"><svg aria-hidden="true"><use href="#orbit"/></svg><span data-copy="drag">Drag to rotate</span></span>
-          <button type="button" class="round" id="spin" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" aria-label="Pause rotation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <div class="hero__actions">
+            <a id="hero-cta-tier1" href="#guides" class="btn primary-btn" data-i18n="hero.ctaTier1">How it works</a>
+            <a href="#screenshots" class="btn secondary-btn" data-i18n="hero.ctaExplore">See the app</a>
+            <a href="#install" class="btn ghost-btn" data-i18n="hero.ctaInstall">Release status</a>
+          </div>
+        </div>
+
+        <!-- Live Interactive 3D Spatial Constellation (14 Blender Rooms + 6 Speaker Arrays) -->
+        <aside class="constellation-stage text-plate" aria-label="Interactive 3D spatial room and speaker constellation">
+          <div class="constellation-stage__bar">
+            <span class="constellation-stage__title">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="dome.title">Room explorer</span>
+            </span>
+            <button id="hero-placement-mode-btn" type="button" class="placement-mode-pill" aria-pressed="true" data-i18n="dome.modeRoomSpec">Room layout</button>
+            <span id="hero-dome-badge" class="constellation-stage__badge">BS.2051 J &middot; 12 CH</span>
+          </div>
+
+          <div class="constellation-controls">
+            <div class="room-selector-wrap">
+              <label for="hero-room-select" class="constellation-ctrl-label" data-i18n="dome.roomLabel">Room</label>
+              <select id="hero-room-select" class="room-select"></select>
+            </div>
+            <div class="speaker-selector-wrap">
+              <span class="constellation-ctrl-label" data-i18n="dome.speakerLabel">Speaker layout</span>
+              <div id="hero-preset-bar" class="preset-bar" role="group" aria-label="Select 3D spatial speaker preset"></div>
+            </div>
+          </div>
+
+          <div class="constellation-canvas-wrap">
+            <canvas id="hero-constellation-canvas" width="520" height="310" role="img" aria-label="Interactive 3D rotating acoustic room and speaker dome"></canvas>
+            <span class="canvas-drag-hint" aria-hidden="true" data-i18n="dome.dragHint">DRAG TO ROTATE</span>
+          </div>
+
+          <div id="hero-dome-telemetry" class="constellation-telemetry" role="status" aria-live="polite">
+            Control Room &middot; 6.0 &times; 5.0 &times; 3.0 m &middot; 90 m&sup3; &middot; RT60 0.28 s &middot; &Delta;x 7.18 cm (84&times;70&times;42) &middot; 7.1.4
+          </div>
+
+          <div class="constellation-stage__foot">
+            <div class="constellation-stage__info">
+              <strong id="hero-dome-name">Control Room &mdash; 7.1.4 Immersive Studio</strong>
+              <span id="hero-dome-layers" class="constellation-stage__layers">7 Bed &middot; 4 Height &middot; 1 LFE</span>
+            </div>
+            <div class="constellation-legend" aria-hidden="true">
+              <span><i class="legend-dot legend-dot--teal"></i><span data-i18n="dome.legendBed">Bed</span></span>
+              <span><i class="legend-dot legend-dot--mint"></i><span data-i18n="dome.legendHeight">Height</span></span>
+              <span><i class="legend-dot legend-dot--amber"></i><span data-i18n="dome.legendBottom">Bottom / LFE</span></span>
+              <span><i class="legend-dot legend-dot--indigo"></i><span data-i18n="dome.legendHoa">HOA</span></span>
+            </div>
+          </div>
+          <p id="hero-dome-note" class="constellation-stage__note"></p>
+        </aside>
+      </div>
+
+      <!-- 4-Column Desktop Capability Strip -->
+      <div class="capability-strip" role="group" aria-label="Key workstation capabilities">
+        <div class="cap-tile hero-kpi">
+          <span class="cap-tile__val cap-tile__val--teal" data-i18n="cap.1.val">14 virtual rooms</span>
+          <span class="cap-tile__lbl" data-i18n="cap.1.lbl">Studios, cinemas and concert halls</span>
+        </div>
+        <div class="cap-tile hero-kpi">
+          <span class="cap-tile__val cap-tile__val--mint" data-i18n="cap.2.val">Stereo to surround</span>
+          <span class="cap-tile__lbl" data-i18n="cap.2.lbl">Upmix music and movies</span>
+        </div>
+        <div class="cap-tile hero-kpi">
+          <span class="cap-tile__val cap-tile__val--amber" data-i18n="cap.3.val">System audio</span>
+          <span class="cap-tile__lbl" data-i18n="cap.3.lbl">Listen directly from your PC</span>
+        </div>
+        <div class="cap-tile hero-kpi">
+          <span class="cap-tile__val cap-tile__val--indigo" data-i18n="cap.4.val">VST3 &amp; CLAP</span>
+          <span class="cap-tile__lbl" data-i18n="cap.4.lbl">Use ABRAS in your DAW</span>
         </div>
       </div>
-      <div class="picker">
-        <button type="button" id="prev" class="round prev" data-label="prev" aria-label="Previous room"><svg aria-hidden="true"><use href="#forward"/></svg></button>
-        <label class="select">
-          <span id="room-name">Cinema</span><svg aria-hidden="true"><use href="#down"/></svg>
-          <select id="hero-room-select" aria-label="Room" data-label="room"></select>
-        </label>
-        <label class="select">
-          <span id="layout-name">7.1.4</span><svg aria-hidden="true"><use href="#down"/></svg>
-          <select id="layout" aria-label="Speaker layout" data-label="layout"></select>
-        </label>
-        <button type="button" id="next" class="round" data-label="next" aria-label="Next room"><svg aria-hidden="true"><use href="#forward"/></svg></button>
-      </div>
-      <output id="scene-description" class="sr" aria-live="polite"></output>
     </section>
-    <div class="actions">
-      <button id="preview" type="button"><svg aria-hidden="true"><use href="#monitor"/></svg><span data-copy="preview">See the app</span></button>
-      <button id="how" type="button"><span data-copy="how">How it works</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-    </div>
+
+    <!-- ============ INTERACTIVE 3-TIER USER GUIDE ============ -->
+    <section id="guides" class="studio-section reveal-target" aria-labelledby="guides-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="guides.eyebrow">QUICK START · 1 / 2 / 3</p>
+          <h2 id="guides-heading" class="section-title" data-i18n="guides.title">How do you listen?</h2>
+        </div>
+        <p class="section-lead" data-i18n="guides.lead">Start with headphones, work on a mix or connect your DAW.</p>
+      </div>
+
+      <div id="guide-tier-tabs" class="guide-tabs" role="tablist" aria-label="Select ABRAS workflow tier"></div>
+      <p id="guide-tier-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div id="guide-tier-panel" class="rack-panel guide-panel" role="tabpanel" aria-labelledby="guide-tab-1"></div>
+    </section>
+
+    <!-- ============ LIVE SOFTWARE SCREENSHOTS ============ -->
+    <section id="screenshots" class="studio-section reveal-target" aria-labelledby="screenshots-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="screens.eyebrow">DESKTOP APP</p>
+          <h2 id="screenshots-heading" class="section-title" data-i18n="screens.title">Inside ABRAS</h2>
+        </div>
+        <p class="section-lead" data-i18n="screens.lead">Choose a tab, then open the screenshot for a closer look.</p>
+      </div>
+
+      <div class="rack-panel screenshots-panel">
+        <div id="screenshots-tabs" class="screenshots-tabs" role="tablist" aria-label="Select ABRAS desktop screenshot"></div>
+        <div id="screenshots-stage" class="screenshots-stage" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ SHOWCASE 1: SPATIAL ENGINE, CALIBRATION EQ & OFFLINE PIPELINES ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.spatial">Spatial &amp; Rooms</summary>
+    <section id="spatial" class="studio-section reveal-target" aria-labelledby="spatial-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="spatial.eyebrow">SPATIAL AUDIO</p>
+          <h2 id="spatial-heading" class="section-title" data-i18n="spatial.title">Rooms and headphones</h2>
+        </div>
+        <p class="section-lead" data-i18n="spatial.lead">Place the speakers, choose a head profile and adjust headphone EQ.</p>
+      </div>
+
+      <div id="spatial-rooms-grid" class="card-grid card-grid--4"></div>
+    </section>
+    </details>
+
+    <!-- ============ GENERAL-POPULATION HEAD BENCHMARK ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.benchmark">Benchmarks</summary>
+    <section id="hrtf-benchmark" class="studio-section reveal-target" aria-labelledby="hrtf-benchmark-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="bench.eyebrow">HUTUBS · SADIE II</p>
+          <h2 id="hrtf-benchmark-heading" class="section-title" data-i18n="bench.title">How head profiles compare</h2>
+        </div>
+        <p class="section-lead" data-i18n="bench.lead">Compare measured and averaged profiles for direction, distance and tonal balance.</p>
+      </div>
+
+      <div class="rack-panel benchmark-panel">
+        <div class="rack-panel__head">
+          <div>
+            <p class="rack-kicker" data-i18n="bench.tableKicker">9-CANDIDATE CROSS-SUBJECT EVALUATION &middot; LOWER J_UNIV / QE / PE / PBC IS BETTER &middot; HIGHER EXT IS BETTER</p>
+            <h3 class="rack-title" data-i18n="bench.tableTitle">HUTUBS-90 Population Metrics &amp; Zero-Shot SADIE-II-18 Generalization</h3>
+          </div>
+          <div class="benchmark-legend" aria-hidden="true">
+            <span class="bench-pill bench-pill--loc" data-i18n="bench.legendLoc">#1 3D Localization: PP91</span>
+            <span class="bench-pill bench-pill--neutral" data-i18n="bench.legendNeutral">#1 Zero-Shot Neutrality: 139-Avg</span>
+          </div>
+        </div>
+
+        <div class="benchmark-table-wrap">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="bench.colCandidate">Candidate Profile</th>
+                <th scope="col" class="num-col" data-i18n="bench.colJUniv">HUTUBS-90 J_univ</th>
+                <th scope="col" class="num-col" data-i18n="bench.colQe">QE</th>
+                <th scope="col" class="num-col" data-i18n="bench.colCvar">CVaR75 QE</th>
+                <th scope="col" class="num-col" data-i18n="bench.colPe">PE</th>
+                <th scope="col" class="num-col" data-i18n="bench.colPbc">PBC</th>
+                <th scope="col" class="num-col" data-i18n="bench.colExt">Ext</th>
+                <th scope="col" class="num-col" data-i18n="bench.colSelfQe">selfQE</th>
+                <th scope="col" class="num-col" data-i18n="bench.colSadie">Zero-Shot SADIE-II-18 (J / QE / PBC)</th>
+              </tr>
+            </thead>
+            <tbody id="hrtf-benchmark-body"></tbody>
+          </table>
+        </div>
+        <p class="benchmark-footnote" data-i18n="bench.tableNote">
+          Metrics: J_univ = composite population localization/timbre objective; QE = front/back &amp; elevation quadrant reversal rate; CVaR75 QE = worst-quartile listener tail reversals; PE = polar elevation error; PBC = perceptual spectral coloration (sones); Ext = externalization index; selfQE = self-subject reversal floor.
+        </p>
+      </div>
+
+      <div class="benchmark-takeaways">
+        <article class="studio-card benchmark-callout benchmark-callout--mint">
+          <div class="benchmark-callout__head">
+            <span class="badge-tag badge-tag--mint" data-i18n="bench.c1Badge">TIMBRAL NEUTRALITY &amp; EXTERNALIZATION</span>
+          </div>
+          <h3 class="benchmark-callout__title" data-i18n="bench.c1Title">Where the 139/141-Subject Average Merge Wins</h3>
+          <p class="benchmark-callout__body" data-i18n="bench.c1Body">
+            On zero-shot SADIE-II-18 (out-of-lab), SOTA-Human-139-Avg achieves the lowest timbral coloration (PBC = 1.871 sones vs 2.556–2.918 sones for individual heads) and ties for #1 externalization (Ext = 0.313–0.314) while preserving a deep 11.25 dB frontal N1 notch at 7.36 kHz with zero comb-filtering.
+          </p>
+        </article>
+
+        <article class="studio-card benchmark-callout benchmark-callout--teal">
+          <div class="benchmark-callout__head">
+            <span class="badge-tag badge-tag--teal" data-i18n="bench.c2Badge">3D PINNA CAVITY PHYSICS</span>
+          </div>
+          <h3 class="benchmark-callout__title" data-i18n="bench.c2Title">Why Real Measured Human Heads Win Decisively on 3D Localization</h3>
+          <p class="benchmark-callout__body" data-i18n="bench.c2Body">
+            22.34% vs 35.84% QE on HUTUBS-90 and 25.11% vs 40.60% on SADIE-II-18. Front/back and elevation disambiguation depends on coupled multi-notch trajectories (N1, N2, P1, P2) across -45°..+90° elevation from wave interference inside a single physical pinna cavity. Secondary concha/scapha modes bifurcate at different elevations across 139 individuals, so averaging smooths high-elevation spectral gradients (selfQE = 30.18% vs PP91's 12.52%), costing +13.5 to +15.5 pp more reversals.
+          </p>
+        </article>
+
+        <article class="studio-card benchmark-callout benchmark-callout--amber">
+          <div class="benchmark-callout__head">
+            <span class="badge-tag badge-tag--amber" data-i18n="bench.c3Badge">STUDIO &amp; GAMING GUIDANCE</span>
+          </div>
+          <h3 class="benchmark-callout__title" data-i18n="bench.c3Title">Practical Takeaway</h3>
+          <p class="benchmark-callout__body" data-i18n="bench.c3Body">
+            Default to #1 PP91 (top1_pp91.sofa..top5_pp62.sofa, or any imported .sofa file) for 3D spatial gaming and directional accuracy; pick SOTA-Human-139-Avg (48 kHz) when you want an ultra-neutral, lowest-coloration stereo/music reference.
+          </p>
+        </article>
+      </div>
+    </section>
+    </details>
+
+    <!-- ============ SHOWCASE 2: UNIVERSAL N->M UPMIXING & 3-STAGE MASTERING ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.mastering">Upmix &amp; Mastering</summary>
+    <section id="mastering" class="studio-section reveal-target" aria-labelledby="mastering-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="mastering.eyebrow">STUDIO</p>
+          <h2 id="mastering-heading" class="section-title" data-i18n="mastering.title">Upmixing and mastering</h2>
+        </div>
+        <p class="section-lead" data-i18n="mastering.lead">Pick a speaker layout, check the channel map and set output levels.</p>
+      </div>
+
+      <!-- Interactive 68-Format Spatial Routing Explorer -->
+      <div class="rack-panel matrix-panel">
+        <div class="rack-panel__head">
+          <div>
+            <p class="rack-kicker" data-i18n="matrix.kicker">ANYTHING-TO-ANYTHING (N &rarr; M) SPATIAL UPMIXER</p>
+            <h3 class="rack-title" data-i18n="matrix.title">68 Standard Spatial Formats + Custom 1..64 ch DIY Speaker Arrays</h3>
+          </div>
+          <div class="matrix-toggles" role="group" aria-label="Routing engine modes">
+            <button id="toggle-folddown-lock" class="toggle-pill" type="button" aria-pressed="true">
+              <span class="toggle-pill__dot" aria-hidden="true"></span>
+              <span data-i18n="matrix.foldLock">Exact Fold-Down Lock</span>
+            </button>
+            <button id="toggle-active-staging" class="toggle-pill" type="button" aria-pressed="true">
+              <span class="toggle-pill__dot" aria-hidden="true"></span>
+              <span data-i18n="matrix.activeStaging">Dynamic Active-Channel Staging</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="matrix-layout">
+          <div class="matrix-controls-col">
+            <div class="search-row">
+              <label class="visually-hidden" for="matrix-search">Filter 68 spatial formats</label>
+              <input id="matrix-search" type="search" placeholder="Filter 68 formats (e.g. 9.1.6, 22.2, 7OA, UHJ, +2B)…" data-i18n-placeholder="matrix.searchPlaceholder" autocomplete="off">
+              <button id="matrix-search-clear" class="search-clear" type="button" aria-label="Clear format filter" hidden>&times;</button>
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+
+            <div id="matrix-category-tabs" class="chip-rail" role="group" aria-label="Spatial format categories"></div>
+
+            <div id="matrix-custom-panel" class="custom-builder" hidden>
+              <div class="custom-builder__row">
+                <label for="custom-channel-range" data-i18n="matrix.customLabel">Custom DIY Array Channel Count (1..64 ch)</label>
+                <output id="custom-channel-value" class="num-badge">16 ch</output>
+              </div>
+              <input id="custom-channel-range" type="range" min="1" max="64" value="16">
+              <p class="custom-builder__hint" data-i18n="matrix.customHint">
+                Configure arbitrary speaker (x, y, z) coordinates, (yaw, pitch, roll) aim angles, LFE designation, and physical cabinet dimensions [W &times; D &times; H] across any N &rarr; M path.
+              </p>
+            </div>
+
+            <div id="matrix-format-grid" class="format-grid" role="group" aria-label="Supported spatial formats"></div>
+            <p id="matrix-status" class="visually-hidden" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- Live Speaker Array Radar + Zone Solo Controls -->
+          <aside class="radar-panel" aria-label="Selected spatial layout preview">
+            <div class="radar-stage">
+              <svg id="spatial-radar-svg" class="radar-svg" viewBox="0 0 260 260" role="img" aria-label="Spatial speaker array layout radar"></svg>
+            </div>
+            <div class="radar-legend" aria-hidden="true">
+              <span><i class="legend-dot legend-dot--teal"></i><span data-i18n="dome.legendBed">Bed</span></span>
+              <span><i class="legend-dot legend-dot--mint"></i><span data-i18n="dome.legendHeight">Height</span></span>
+              <span><i class="legend-dot legend-dot--amber"></i><span data-i18n="dome.legendBottom">Bottom / LFE</span></span>
+            </div>
+
+            <div class="zone-strip">
+              <span class="zone-strip__label" data-i18n="matrix.zoneLabel">SOLO SPATIAL ZONE</span>
+              <div id="matrix-zone-bar" class="zone-bar" role="group" aria-label="Solo spatial zone preview"></div>
+            </div>
+
+            <div class="radar-telemetry">
+              <p id="radar-format-name" class="radar-telemetry__title">9.1.6 (16 ch)</p>
+              <p id="radar-format-meta" class="radar-telemetry__meta"></p>
+              <p id="radar-format-note" class="radar-telemetry__note"></p>
+              <dl class="radar-flags">
+                <div>
+                  <dt data-i18n="matrix.flagFoldLabel">Fold-Down Compatibility</dt>
+                  <dd id="radar-folddown-state"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="matrix.flagStageLabel">Active-Channel Staging</dt>
+                  <dd id="radar-staging-state"></dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 3-Stage Mastering Rack + Loudness Delivery & 90%-Peak Transducer Protection -->
+      <div class="sub-block">
+        <div class="sub-block__head text-plate">
+          <h3 class="sub-title" data-i18n="mastering.rackTitle">3-Stage Studio Mastering Rack, BS.1770-5 &amp; Active 90%-Peak Transducer Protection</h3>
+          <p class="sub-lead" data-i18n="mastering.rackLead">Click any stage to inspect full public parameter ranges, presets, protective transducer envelopes, and metering contracts.</p>
+        </div>
+        <div id="mastering-rack-grid" class="card-grid card-grid--4"></div>
+      </div>
+    </section>
+    </details>
+
+    <!-- ============ SHOWCASE 3: REAL-TIME BACKENDS & DAW PLUGIN RELAY ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.backends">Audio &amp; DAW</summary>
+    <section id="backends" class="studio-section reveal-target" aria-labelledby="backends-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="backends.eyebrow">CONNECTIONS</p>
+          <h2 id="backends-heading" class="section-title" data-i18n="backends.title">System audio and plugins</h2>
+        </div>
+        <p class="section-lead" data-i18n="backends.lead">Route audio from your PC or add ABRAS to a track in your DAW.</p>
+      </div>
+
+      <!-- Unified Window 1: Real-Time Audio Backends + Tabbed VST3/CLAP DAW Relay & Live PDC -->
+      <div id="unified-backends-window" class="rack-panel studio-scroll-window">
+        <div class="studio-scroll-window__head">
+          <div>
+            <h3 class="rack-title" data-i18n="backends.win1Title">Real-Time Desktop Audio Backends &amp; VST3 / CLAP DAW Relay</h3>
+            <p class="sub-lead" data-i18n="backends.win1Lead">Linux PipeWire RT, JACK RT &amp; Direct ALSA alongside Windows WASAPI &amp; ASIO, unified with the embedded 6-tab VST3/CLAP editor and exact per-stage Samples / PDC calculator.</p>
+          </div>
+          <div id="backend-window-tabs" class="chip-rail" role="group" aria-label="Filter audio backends and DAW plugins"></div>
+        </div>
+
+        <div id="unified-backends-scroll" class="studio-scroll-window__body" tabindex="0">
+          <div id="backends-pane-rt" class="scroll-window-pane">
+            <div id="backends-grid" class="card-grid card-grid--2"></div>
+          </div>
+
+          <div id="backends-pane-plugins" class="scroll-window-pane pdc-embedded-pane">
+            <div class="rack-panel__head">
+              <div>
+                <p class="rack-kicker" data-i18n="pdc.kicker">OPEN-SOURCE VST3 &amp; CLAP RELAY PLUGINS &middot; ZERO-ALLOCATION RT CALLBACK</p>
+                <h3 class="rack-title" data-i18n="pdc.title">Embedded 6-Tab DAW Editor &amp; Live Samples / PDC HUD</h3>
+              </div>
+              <div class="pdc-head-actions">
+                <div id="pdc-rate-tabs" class="rate-tabs" role="group" aria-label="Sample rate for PDC calculation"></div>
+                <button id="plugin-spec-btn" class="btn secondary-btn btn--sm" type="button" data-i18n="pdc.pluginSpecBtn">Plugin spec</button>
+              </div>
+            </div>
+
+            <div class="plugin-tab-strip">
+              <span class="plugin-tab-strip__label" data-i18n="pdc.tabsLabel">EMBEDDED WORKSPACE TABS (IPlugView / clap_plugin_gui)</span>
+              <div id="plugin-ui-tabs" class="plugin-tabs" role="group" aria-label="Plugin editor tabs preview"></div>
+              <p id="plugin-tab-summary" class="plugin-tab-summary"></p>
+            </div>
+
+            <div class="pdc-table-wrap">
+              <table class="pdc-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="pdc.colStage">Pipeline Stage (Click to Toggle)</th>
+                    <th scope="col" data-i18n="pdc.colField">Telemetry Field</th>
+                    <th scope="col" class="num-col" data-i18n="pdc.colSamples">Samples</th>
+                    <th scope="col" class="num-col" data-i18n="pdc.colTime">Time</th>
+                    <th scope="col" data-i18n="pdc.colRole">Stage Role</th>
+                  </tr>
+                </thead>
+                <tbody id="pdc-table-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" data-i18n="pdc.totalLabel">Total Host DAW PDC Reported</th>
+                    <td><code>total_pdc_samples</code></td>
+                    <td id="pdc-total-samples" class="num-cell num-cell--signal"></td>
+                    <td id="pdc-total-ms" class="num-cell num-cell--mint"></td>
+                    <td id="pdc-tail-samples" class="pdc-stage-note"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Window 2: Public CLI, Local JSON-RPC / ABR1 IPC & 23-Tool MCP Automation -->
+      <div id="unified-automation-window" class="rack-panel studio-scroll-window">
+        <div class="studio-scroll-window__head">
+          <div>
+            <h3 class="rack-title" data-i18n="ref.title">Public CLI, Local JSON-RPC / ABR1 IPC &amp; 23-Tool MCP Server</h3>
+            <p class="sub-lead" data-i18n="ref.lead">Copyable local commands and protocol contracts with zero network listeners in public client crates.</p>
+          </div>
+          <div id="automation-window-tabs" class="chip-rail" role="group" aria-label="Filter CLI, Local RPC, and MCP references"></div>
+        </div>
+
+        <div id="unified-automation-scroll" class="studio-scroll-window__body" tabindex="0">
+          <div id="reference-cards-grid" class="card-grid card-grid--1"></div>
+        </div>
+      </div>
+    </section>
+    </details>
+
+    <!-- ============ SHOWCASE 4: PRE-COMPILED DESKTOP RELEASES & LICENSING ============ -->
+    <section id="install" class="studio-section reveal-target" aria-labelledby="install-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <h2 id="install-heading" class="section-title" data-i18n="nav.install">Releases</h2>
+        </div>
+        <p class="section-lead" data-i18n="install.releasesCta">Windows and Linux builds are coming soon. The app repositories are still private.</p>
+      </div>
+      <details class="reference">
+        <summary data-i18n="install.title">Setup and licensing</summary>
+        <div class="install-grid">
+        <div class="rack-panel install-panel">
+          <div class="install-tabs" id="install-os-tabs" role="group" aria-label="Select pre-compiled desktop platform or release guide"></div>
+
+          <div class="install-head">
+            <span id="install-badge" class="card-slot card-slot--teal">LINUX x86-64-v2 / v3 / v4 &middot; FMA &amp; NO-FMA</span>
+            <h3 id="install-title" class="install-title">Linux AppImage and plugins</h3>
+            <p id="install-summary" class="install-summary"></p>
+          </div>
+
+          <div class="code-strip">
+            <div class="code-strip__bar">
+              <span class="code-strip__lang">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="install-code-lang">Linux setup example</span>
+              </span>
+              <button id="install-copy-btn" class="code-strip__copy" type="button" data-i18n="install.copyCommands">Copy commands</button>
+            </div>
+            <pre class="code-strip__pre"><code id="install-code-body"></code></pre>
+          </div>
+
+          <ul id="install-steps" class="card-bullets install-steps"></ul>
+          <p id="install-note" class="install-note"></p>
+        </div>
+
+        <!-- Right: Honest License & Split-Repository Public Boundary Disclosure -->
+        <aside class="rack-panel license-panel" aria-label="Licensing and public scope disclosure">
+          <p class="rack-kicker" data-i18n="license.kicker">OPEN-SOURCE CLIENTS &middot; CLEAR COMMERCIAL OPTION</p>
+          <h3 class="rack-title" data-i18n="license.title">Split-Repository Boundary &amp; Public-Scope Disclosure</h3>
+          <p class="license-panel__desc" data-i18n="license.desc1">
+            Public desktop clients (abras-gui, abras, abras-mcp), open-source VST3 &amp; CLAP relay plugins, local wire protocol crates, and the Android head tracker are licensed under PolyForm-Noncommercial-1.0.0 for personal, research, educational, and noncommercial studio workflows.
+          </p>
+          <p class="license-panel__desc" data-i18n="license.desc2">
+            All real-time audio synthesis and hardware device I/O execute inside the paired local Engine Worker (libexec/abras/abras-worker) and local audio daemon over Unix sockets or owner-only Windows named pipes. Public clients link zero private audio crates and open zero network listeners.
+          </p>
+
+          <div class="license-cards">
+            <div class="license-badge-box">
+              <span class="license-badge-box__kicker" data-i18n="license.box1Kicker">OPEN GUI &amp; CLIENTS (GITHUB RELEASES)</span>
+              <strong data-i18n="license.box1Title">PolyForm-Noncommercial-1.0.0</strong>
+              <p data-i18n="license.box1Body">Pre-compiled Open GUI, CLI, MCP, VST3/CLAP relay plugins, wire codecs &amp; Android tracker across x86-64-v2/v3/v4 (FMA &amp; No-FMA).</p>
+            </div>
+            <div class="license-badge-box">
+              <span class="license-badge-box__kicker" data-i18n="license.box2Kicker">PAIRED ENGINE WORKER &amp; COMMERCIAL</span>
+              <strong data-i18n="license.box2Title">Proprietary Companion + Commercial License</strong>
+              <p data-i18n="license.box2Body">Pre-compiled local-only IPC Engine Worker (FMA &amp; No-FMA); separate written commercial licensing available for commercial studio, OEM, or SaaS deployment.</p>
+            </div>
+          </div>
+
+          <button id="open-license-modal-btn" class="btn secondary-btn" type="button" data-i18n="license.readFull">Read full boundary &amp; licensing summary</button>
+        </aside>
+      </div>
+      </details>
+    </section>
+
+    <!-- ============ WIP & EXPERIMENTAL LABS ============ -->
+    <details class="reference">
+      <summary data-i18n="nav.wipLabs">Labs</summary>
+    <section id="wip-labs" class="studio-section reveal-target" aria-labelledby="wip-labs-heading">
+      <div class="section-head section-head--split text-plate">
+        <div>
+          <p class="section-eyebrow" data-i18n="wip.eyebrow">IN DEVELOPMENT</p>
+          <h2 id="wip-labs-heading" class="section-title" data-i18n="wip.title">Experimental features</h2>
+        </div>
+        <p class="section-lead" data-i18n="wip.lead">Explore work in progress, including personal head and ear scans.</p>
+      </div>
+
+      <div id="wip-labs-grid" class="card-grid card-grid--4"></div>
+    </section>
+    </details>
+
+    <button id="back-to-top" type="button" aria-label="Back to top" inert>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"></path>
+        <path d="M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
   </main>
 
-  <footer>
-    <span class="release"><i aria-hidden="true"></i><span data-copy="release">Coming soon for Windows and Linux</span></span>
-    <a href="guide.html#install"><span data-copy="private">App repositories are currently private</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  <footer class="site-footer">
+    <div class="site-footer__inner footer-grid text-plate">
+      <div class="site-footer__brand">
+        <span class="wordmark">ABRAS<span class="wordmark__dot">.</span></span>
+        <p data-i18n="footer.tagline">Spatial audio for headphones on Windows and Linux.</p>
+      </div>
+      <div class="site-footer__links">
+        <a href="#guides" data-i18n="footer.guides">Guides</a>
+        <a href="#screenshots" data-i18n="footer.screenshots">Screenshots</a>
+        <a href="#spatial" data-i18n="footer.spatial">Spatial &amp; Rooms</a>
+        <a href="#hrtf-benchmark" data-i18n="footer.benchmark">Head Benchmark</a>
+        <a href="#mastering" data-i18n="footer.mastering">Upmix &amp; Mastering</a>
+        <a href="#backends" data-i18n="footer.backends">RT Backends &amp; DAW</a>
+        <a href="#install" data-i18n="footer.install">Releases</a>
+        <a href="#wip-labs" data-i18n="footer.wipLabs">WIP &amp; Labs</a>
+      </div>
+      <div class="site-footer__meta">
+        <button id="footer-shortcuts-btn" class="footer-link-btn" type="button" data-i18n="footer.shortcuts">Shortcuts (?)</button>
+        <button id="footer-license-btn" class="footer-link-btn" type="button" data-i18n="footer.licensing">Licensing &amp; Scope</button>
+        <span class="site-footer__lic"><span data-i18n="footer.pubClients">Public clients:</span> <code>PolyForm-Noncommercial-1.0.0</code></span>
+      </div>
+    </div>
   </footer>
 
-  <dialog id="gallery" aria-labelledby="gallery-title">
-    <div class="dialog-head">
-      <h2 id="gallery-title" aria-live="polite">ABRAS</h2>
-      <button type="button" class="round close" aria-label="Close" data-label="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <!-- ============ ACCESSIBLE MODALS ============ -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal-content">
+      <div class="modal-sheet-handle" aria-hidden="true"><span class="modal-sheet-handle__pill"></span></div>
+      <div class="modal-header">
+        <div>
+          <p id="detail-modal-badge" class="modal-badge"></p>
+          <h2 id="detail-modal-title">Specification</h2>
+        </div>
+        <button class="close-modal" type="button" aria-label="Close specification modal">&times;</button>
+      </div>
+      <p id="detail-modal-summary" class="modal-lead"></p>
+      <ul id="detail-modal-highlights" class="modal-list"></ul>
+      <div id="detail-modal-code-wrap" class="code-strip" hidden>
+        <div class="code-strip__bar">
+          <span class="code-strip__lang"><span class="live-dot" aria-hidden="true"></span><span id="detail-modal-code-lang">CLI</span></span>
+          <button id="detail-modal-copy" class="code-strip__copy" type="button" data-i18n="btn.copySnippet">Copy snippet</button>
+        </div>
+        <pre class="code-strip__pre"><code id="detail-modal-code-content"></code></pre>
+      </div>
+      <p id="detail-modal-note" class="modal-boundary-note" hidden></p>
     </div>
-    <a class="screen" href="screenshots/app-sound-donor-room.webp" target="_blank" rel="noopener">
-      <img loading="lazy" src="%BASE_URL%screenshots/app-sound-donor-room.webp" width="1600" height="980" alt="ABRAS">
-      <svg aria-hidden="true"><use href="#diagonal"/></svg>
-    </a>
-    <div class="pager">
-      <button type="button" class="round prev" aria-label="Previous" data-label="back"><svg aria-hidden="true"><use href="#forward"/></svg></button>
-      <span></span>
-      <button type="button" class="round next" aria-label="Next" data-label="forward"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+  </div>
+
+  <div id="shortcuts-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title" hidden>
+    <div class="modal-content">
+      <div class="modal-sheet-handle" aria-hidden="true"><span class="modal-sheet-handle__pill"></span></div>
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title" data-i18n="modal.shortcutsTitle">Keyboard Shortcuts</h2>
+        <button class="close-modal" type="button" aria-label="Close shortcuts dialog">&times;</button>
+      </div>
+      <p class="modal-lead" data-i18n="modal.shortcutsLead">Single-key navigation can be toggled on or off anytime.</p>
+      <dl class="shortcut-grid">
+        <div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd data-i18n="modal.sc1">Jump to Interactive Guide Tier 1 (Easy Mode), Tier 2 (Advanced Studio), or Tier 3 (RT &amp; DAW)</dd></div>
+        <div><dt><kbd>/</kbd></dt><dd data-i18n="modal.sc2">Jump to and focus the 68-Format Spatial Matrix filter</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd data-i18n="modal.sc3">Open this keyboard shortcuts reference</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd data-i18n="modal.sc4">Close the active modal, popover, or navigation drawer</dd></div>
+      </dl>
     </div>
-  </dialog>
-  <dialog id="explanation" aria-labelledby="how-title">
-    <div class="dialog-head">
-      <h2 id="how-title" data-copy="how">How it works</h2>
-      <button type="button" class="round close" aria-label="Close" data-label="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+
+  <div id="license-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="license-modal-title" hidden>
+    <div class="modal-content">
+      <div class="modal-sheet-handle" aria-hidden="true"><span class="modal-sheet-handle__pill"></span></div>
+      <div class="modal-header">
+        <h2 id="license-modal-title" data-i18n="modal.licenseTitle">Licensing &amp; Public Client Boundary</h2>
+        <button class="close-modal" type="button" aria-label="Close licensing dialog">&times;</button>
+      </div>
+      <p class="modal-lead" data-i18n="modal.licenseLead">ABRAS maintains a strict split-repository boundary separating open-source desktop clients and DAW plugins from the local audio engine service.</p>
+      <ul class="modal-list">
+        <li data-i18n="modal.lic1">Public Clients &amp; Plugins (PolyForm-Noncommercial-1.0.0): Covers abras-gui, abras, abras-mcp, VST3/CLAP relay plugins, local IPC protocol codecs, and Android head-tracking source for personal, educational, research, and noncommercial studio use.</li>
+        <li data-i18n="modal.lic2">Zero Private Linkage &amp; Zero Network Listeners: Public client crates never link private engine libraries, never open audio hardware directly, and communicate strictly over local Unix domain sockets or owner-only Windows named pipes.</li>
+        <li data-i18n="install.releasesCta">Windows and Linux builds are coming soon. The app repositories are still private.</li>
+        <li data-i18n="modal.lic4">Commercial Licensing: Commercial studio deployment, closed-source redistribution, OEM/hardware bundling, or SaaS hosting is available under a separate written commercial agreement.</li>
+      </ul>
     </div>
-    <ol></ol>
-    <a class="guide" href="guide.html#spatial"><span data-copy="guide">Technical guide</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-  </dialog>
+  </div>
+
+  <div id="screenshot-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="screenshot-modal-title" hidden>
+    <div class="modal-content modal-content--screenshot">
+      <div class="modal-sheet-handle" aria-hidden="true"><span class="modal-sheet-handle__pill"></span></div>
+      <div class="modal-header">
+        <div>
+          <p id="screenshot-modal-badge" class="modal-badge"></p>
+          <h2 id="screenshot-modal-title">Workspace Preview</h2>
+        </div>
+        <button class="close-modal" type="button" aria-label="Close screenshot viewer">&times;</button>
+      </div>
+      <figure class="screenshot-modal-figure">
+        <img id="screenshot-modal-img" class="screenshot-modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" decoding="async">
+        <figcaption id="screenshot-modal-caption" class="modal-lead screenshot-modal-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="copy-fallback-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="copy-fallback-title" hidden>
+    <div class="modal-content">
+      <div class="modal-sheet-handle" aria-hidden="true"><span class="modal-sheet-handle__pill"></span></div>
+      <div class="modal-header">
+        <h2 id="copy-fallback-title" data-i18n="modal.copyTitle">Manual Copy</h2>
+        <button class="close-modal" type="button" aria-label="Close manual copy dialog">&times;</button>
+      </div>
+      <p class="modal-lead" data-i18n="modal.copyLead">Clipboard access was restricted by your browser. Select and copy the snippet below:</p>
+      <pre id="manual-copy-display" class="manual-copy-pre" tabindex="0"></pre>
+      <div class="modal-actions">
+        <button id="manual-copy-btn" class="btn copy-btn" type="button" data-i18n="modal.copyAgain">Copy again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PWA UPDATE BANNER & INSTALL PROMPT ============ -->
+  <aside id="pwa-update-banner" class="update-banner" aria-label="Site update available" hidden>
+    <span class="live-dot" aria-hidden="true"></span>
+    <span id="pwa-update-text" class="update-banner__text" data-i18n="pwa.updateReady">A newer build of ABRAS Docs is ready.</span>
+    <div class="update-banner__actions">
+      <button id="pwa-update-reload" class="btn copy-btn btn--sm" type="button" data-i18n="pwa.reload">Reload</button>
+      <button id="pwa-update-dismiss" class="btn secondary-btn btn--sm" type="button" data-i18n="pwa.later">Later</button>
+    </div>
+  </aside>
+
+  <div id="prompt-stack">
+    <section id="install-prompt" class="auto-prompt" aria-label="Install app prompt" hidden>
+      <p><strong data-i18n="pwa.installTitle">Install ABRAS Docs</strong><br><span data-i18n="pwa.installBody">Save for offline workstation reference &amp; routing matrix access.</span></p>
+      <div class="auto-prompt__actions">
+        <button class="accept-btn" type="button" data-action="install-pwa" data-i18n="pwa.installBtn">Install</button>
+        <button class="dismiss-btn" type="button" data-action="dismiss" data-i18n="pwa.notNow">Not Now</button>
+      </div>
+    </section>
+  </div>
+
+  <p id="toast-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </body>
 </html>
