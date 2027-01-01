@@ -1,5 +1,7 @@
 # Deploying the ABRAS Site to GitHub Pages
 
+The short homepage lives in `index.html` and `src/landing.ts`. The full reference is in `guide.html` and `src/main.ts`. Keep the section redirects in `src/landing.ts` in sync with the guide so older forum links keep working. Both entries share the interactive room renderer. The social card is `public/preview.png` (1200 × 630).
+
 ## Prerequisites
 
 - A GitHub account or organization
@@ -32,7 +34,7 @@ The workflow in `.github/workflows/deploy.yml` runs `typecheck`, `lint:html`, `l
 - **Single `BUILD_ID` stamp:** Derived from `GITHUB_SHA` (first 12 hex chars) or a build timestamp locally, and stamped atomically into `<meta name="x-build">`, `dist/version.json`, and `dist/sw.js`.
 - **Fastly 600 s freshness bypass:** GitHub Pages serves static HTML with `cache-control: max-age=600`. An esbuild-minified inline `<head>` script fetches `version.json?_=<ts>` with `cache: 'no-store'` and reloads once through `?v=<build>` if a newer deploy is live, then cleans the query string via `history.replaceState`.
 - **Service Worker (`public/sw.js`):** Races a timestamped `?_b=<ts>` navigation fetch against the cached shell (`1.2 s` timeout), uses `redirect: 'manual'` for captive-portal resilience, caches hashed `/assets/` bundles cache-first, namespaces Cache Storage per scope (`abras-site:<slug>:<build>`), and falls back to `offline.html` offline.
-- **Zero render-blocking CSS:** `inlineBuiltStylesheet()` inlines the built CSS directly into `dist/index.html` and deletes the separate `.css` file from `dist/assets/`.
+- **Zero render-blocking CSS:** `inlineBuiltStylesheet()` inlines the built CSS into both HTML entries and deletes the separate `.css` file from `dist/assets/`.
 
 ## Local validation & preview
 

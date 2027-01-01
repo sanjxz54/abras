@@ -3,10 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sanjxz54.github.io/abras/</loc>
-    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://sanjxz54.github.io/abras/preview.png</image:loc>
-      <image:title>ABRAS — Studio Spatial Audio, Personalization &amp; Mastering</image:title>
+      <image:title>ABRAS — Surround sound on stereo headphones</image:title>
     </image:image>
   </url>
+  <url><loc>https://sanjxz54.github.io/abras/guide.html</loc></url>
 </urlset>

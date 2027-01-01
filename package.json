@@ -8,11 +8,12 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint:html": "html-validate index.html public/404.html public/offline.html",
+    "lint:html": "html-validate index.html guide.html public/404.html public/offline.html",
     "lint": "eslint src public/sw.js vite.config.ts --max-warnings=0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/manrope": "^6.0.1",
     "@webgpu/types": "^0.1.71",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",

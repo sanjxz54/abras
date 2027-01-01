@@ -29,7 +29,7 @@ function resolveBase(
 
 const base = resolveBase(process.env.VITE_BASE, process.env.GITHUB_REPOSITORY);
 const manifestId = base.startsWith('/') ? base : '/';
-const fontBase = base === './' ? '' : base;
+const entries = ['index.html', 'guide.html'];
 const redirectBase = base === './' ? './' : base;
 
 /**
@@ -84,10 +84,8 @@ function resolveOutRelPath(href: string): string {
   return href.replace(/^\/+/, '');
 }
 
-function inlineBuiltStylesheet(outDir: string): void {
-  const indexPath = join(outDir, 'index.html');
+function inlineBuiltStylesheet(indexPath: string, outDir: string, removedCss: Set<string>): void {
   const html = readFileSync(indexPath, 'utf8');
-  const removedCss = new Set<string>();
   let inlinedCount = 0;
 
   const updated = html.replace(/<link\b[^>]*>/gi, (tag: string) => {
@@ -97,9 +95,8 @@ function inlineBuiltStylesheet(outDir: string): void {
 
     const cssPath = join(outDir, resolveOutRelPath(hrefMatch[1]));
     const cssSource = readFileSync(cssPath, 'utf8');
-    const inlinedCss = cssSource
-      .replace(/url\(\s*(['"]?)\.\.\/fonts\//g, `url($1${fontBase}fonts/`)
-      .trim();
+    // Relative font paths in Vite CSS are based on assets/ until moved into HTML.
+    const inlinedCss = cssSource.replace(/url\((['"]?)\.\//g, 'url($1./assets/').trim();
 
     inlinedCount += 1;
     removedCss.add(cssPath);
@@ -111,9 +108,6 @@ function inlineBuiltStylesheet(outDir: string): void {
   }
 
   writeFileSync(indexPath, updated);
-  for (const cssPath of removedCss) {
-    unlinkSync(cssPath);
-  }
 }
 
 function abrasBuildStamp(): Plugin {
@@ -155,7 +149,9 @@ function abrasBuildStamp(): Plugin {
       writeFileSync(swPath, minifiedSw);
       stampManifest(join(outDir, 'manifest.webmanifest'));
       stampNotFoundPage(join(outDir, '404.html'));
-      inlineBuiltStylesheet(outDir);
+      const styles = new Set<string>();
+      for (const entry of entries) inlineBuiltStylesheet(join(outDir, entry), outDir, styles);
+      for (const stylesheet of styles) unlinkSync(stylesheet);
     },
   };
 }
@@ -167,6 +163,7 @@ export default defineConfig({
     pure: ['log', 'logWarn', 'logError'],
   },
   build: {
+    rollupOptions: { input: entries },
     target: 'es2020',
     cssTarget: 'chrome100',
     assetsInlineLimit: 2048,

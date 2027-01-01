@@ -24,7 +24,7 @@ const CACHE_FIRST = /\/(?:assets|icons|fonts)\//;
 const HASHED_ASSET = /\/assets\//;
 
 const ROOT_OWNED =
-  /^\/(?:$|index\.html$|assets\/|icons\/|fonts\/|manifest\.webmanifest$|offline\.html$|404\.html$|robots\.txt$|sitemap\.xml$|preview\.(?:png|svg)$)/;
+  /^\/(?:$|(?:index|guide)\.html$|rooms\/|screenshots\/|assets\/|icons\/|fonts\/|manifest\.webmanifest$|offline\.html$|404\.html$|robots\.txt$|sitemap\.xml$|preview\.(?:png|svg)$)/;
 
 function owns(pathname) {
   return SCOPE === '/' ? ROOT_OWNED.test(pathname) : pathname.startsWith(SCOPE);

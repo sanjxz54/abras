@@ -34,10 +34,11 @@ jobs:
       - name: Verify build stamp, version manifest, and inlined CSS
         run: |
           ! grep -q '__BUILD_ID__' dist/sw.js
-          ! grep -q '__BUILD_ID__' dist/index.html
           test -f dist/version.json
-          grep -q '<style>' dist/index.html
-          ! grep -q 'rel="stylesheet"' dist/index.html
+          for page in dist/index.html dist/guide.html; do
+            grep -q '<style>' "$page"
+            if grep -Eq '__BUILD_ID__|rel="stylesheet"' "$page"; then exit 1; fi
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
